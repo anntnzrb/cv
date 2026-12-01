@@ -219,6 +219,14 @@ certifications:
     date: "2026/01"
     hours: 280
 
+  - id: "espol-power-bi"
+    name: "Inteligencia de negocios con Power BI (Básico e Intermedio)"
+    issuer: "ESPOL Educación Continua"
+    date: "2026/10"
+    hours: 32
+    credential_id: "C2026-06703-7354"
+    evidence: "certs/2026-10-15_espol_power-bi-basico-intermedio.pdf"
+
 references:
   - id: "veronica-duarte"
     name: "Verónica Duarte"
