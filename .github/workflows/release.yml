@@ -49,8 +49,8 @@ jobs:
     - uses: actions/checkout@v7
       with:
         ref: v${{ needs.bump.outputs.version }}
-    - uses: DeterminateSystems/determinate-nix-action@main
-    - uses: DeterminateSystems/magic-nix-cache-action@main
+    - uses: DeterminateSystems/determinate-nix-action@v3.24.3
+    - uses: DeterminateSystems/magic-nix-cache-action@v15
       with:
         use-flakehub: false
     - run: nix build .#cv-all

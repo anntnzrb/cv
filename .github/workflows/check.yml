@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - uses: DeterminateSystems/determinate-nix-action@main
-    - uses: DeterminateSystems/magic-nix-cache-action@main
+    - uses: DeterminateSystems/determinate-nix-action@v3.24.3
+    - uses: DeterminateSystems/magic-nix-cache-action@v15
       with:
         use-flakehub: false
     - run: nix flake check
