@@ -55,17 +55,18 @@ The project uses a hybrid approach separating factual data from localized conten
 
 ### Key Components
 
-- **`src/cv.typ`** - Main entry point, handles language parameters, data composition, and template instantiation
+- **`src/cv.typ`** - Thin entry point, resolves the language and instantiates the template
+- **`src/data.typ`** - Data loading, validation, localization merging, and contact-link composition
 - **`src/sections.typ`** - Section rendering functions for experience, education, certifications, sidebar
 - **`templates/vantage/main.typ`** - Template definition with theme configuration and layout
 - **`bin/cv`** - Shell script providing development workflow commands
 
 ### Data Flow Architecture
 
-1. **Language Resolution**: `cv.typ` receives language parameter, validates against available languages
-2. **Data Loading**: Base profile loaded from `profile.yaml`, language-specific content from `locales/{lang}.yaml`
-3. **Data Composition**: Merge functions combine factual data with localized content using ID-based mapping
-4. **Template Rendering**: Composed configuration passed to Vantage template for PDF generation
+1. **Language Resolution**: `cv.typ` receives the language parameter
+2. **Data Loading**: `data.typ` validates the language and loads `profile.yaml` plus `locales/{lang}.yaml`
+3. **Data Composition**: Shared merge helpers combine factual data with localized content using ID-based mapping
+4. **Template Rendering**: `cv.typ` passes the composed configuration to the Vantage template for PDF generation
 
 ### Content ID System
 
