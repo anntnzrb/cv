@@ -82,6 +82,47 @@ check_all_cv() {
 	die "Check failed for: ${failed[*]}"
 }
 
+validate_cert_evidence() {
+	local cert_dir="certs"
+	local filename_re='^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?_[a-z0-9-]+_[a-z0-9-]+(_[a-z0-9-]+)?\.(pdf|png|jpe?g)$'
+	local errors=0
+	local evidence file base
+	declare -A linked_evidence=()
+
+	while IFS= read -r evidence; do
+		[[ -n "$evidence" ]] || continue
+		if [[ ! "$evidence" =~ ^certs/[^/]+$ ]]; then
+			log "Certificate evidence outside certs/: ${evidence}"
+			errors=$((errors + 1))
+			continue
+		fi
+		linked_evidence["$evidence"]=1
+		[[ -f "$evidence" ]] || {
+			log "Missing certificate evidence: ${evidence}"
+			errors=$((errors + 1))
+		}
+	done < <(yq eval '.certifications[] | select(.evidence != null) | .evidence' "${SRC_DIR}/profile.yaml")
+
+	if [[ -d "$cert_dir" ]]; then
+		while IFS= read -r file; do
+			base=${file##*/}
+			if [[ ! "$file" =~ ^certs/[^/]+$ ]]; then
+				log "Certificate evidence must live directly under certs/: ${file}"
+				errors=$((errors + 1))
+			elif [[ ! "$base" =~ $filename_re ]]; then
+				log "Invalid certificate evidence filename: ${file}"
+				errors=$((errors + 1))
+			fi
+			if [[ -z ${linked_evidence[$file]:-} ]]; then
+				log "Unlinked certificate evidence: ${file}"
+				errors=$((errors + 1))
+			fi
+		done < <(find "$cert_dir" -type f | sort)
+	fi
+
+	return "$errors"
+}
+
 validate_cv() {
 	log "Validating data consistency..."
 	local errors=0
@@ -98,6 +139,10 @@ validate_cv() {
 			errors=$((errors + 1))
 		}
 	done
+
+	local cert_errors=0
+	validate_cert_evidence || cert_errors=$?
+	errors=$((errors + cert_errors))
 
 	for lang in "${AVAILABLE_LANGS[@]}"; do
 		check_cv "$lang" &>/dev/null || {
