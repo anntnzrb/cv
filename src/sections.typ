@@ -1,27 +1,23 @@
 #import "/templates/vantage/main.typ": icon, styled-link, term
 
-#let optional-section(config, field, title, content-fn) = if (
-  field in config and config.at(field, default: ()).len() > 0
-) {
+#let optional-section(config, field, title, render) = {
+  let items = config.at(field, default: ())
+  if items.len() == 0 { return }
+
   heading(level: 2)[#title]
-  content-fn(config.at(field))
+  render(items)
   [ \ ]
 }
 
-#let bullet-list(items) = [• #items.join(" • ")]
+#let bullet-list-section(config, field, title, vertical: false) = {
+  let items = config.at(field, default: ())
+  if items.len() == 0 { return }
 
-#let bullet-list-section(config, field, title, vertical: false) = if (
-  field in config and config.at(field, default: ()).len() > 0
-) {
   heading(level: 2)[#title]
   if vertical {
-    config.at(field).map(item => [• #item]).join([ \ ])
+    items.map(item => [• #item]).join([ \ ])
   } else {
-    config
-      .at(field)
-      .chunks(4)
-      .map(row => row.map(item => [• #item]).join([ ]))
-      .join([ \ ])
+    items.chunks(4).map(row => row.map(item => [• #item]).join([ ])).join([ \ ])
   }
 }
 
@@ -31,20 +27,31 @@
     + v(-0.5em)
 )
 
-#let build-job-entry(job, strings) = [
-  #let job-end = if job.to == "present" { strings.present } else { job.to }
-  === #job.position \
+#let product-name(product) = {
+  if product.at("link", default: "") != "" {
+    styled-link(product.link)[#product.name]
+  } else {
+    product.name
+  }
+}
+
+#let employer-line(job) = [
   #if "product" in job [
-    _#link(job.company.link)[#job.company.name] - #if job.product.at("link", default: "") != "" {
-      styled-link(job.product.link)[#job.product.name]
-    } else { job.product.name }_ \
+    _#link(job.company.link)[#job.company.name] - #product-name(job.product)_ \
   ] else [
     _#link(job.company.link)[#job.company.name]_ \
   ]
-  #term[#job.from --- #job-end][#job.location#if job.at(
-      "hybrid",
-      default: false,
-    ) [ (#strings.hybrid)]]
+]
+
+#let job-location(job, strings) = [
+  #job.location#if job.at("hybrid", default: false) [ (#strings.hybrid)]
+]
+
+#let build-job-entry(job, strings) = [
+  #let job-end = if job.to == "present" { strings.present } else { job.to }
+  === #job.position \
+  #employer-line(job)
+  #term[#job.from --- #job-end][#job-location(job, strings)]
 
   #job.description.map(point => [- #par(justify: true)[#point]]).join()
 ]
@@ -68,23 +75,29 @@
   } \
 ]
 
-#let build-experience(jobs, strings) = if jobs.len() > 0 [
-  == #strings.experience
-  #jobs.map(job => build-job-entry(job, strings)).join(content-separator())
-]
+#let build-experience(jobs, strings) = {
+  if jobs.len() == 0 { return }
+
+  [== #strings.experience]
+  jobs.map(job => build-job-entry(job, strings)).join(content-separator())
+}
 
 #let format-cert-date(date-str, months) = {
   let (year, month-num) = date-str.split("/")
   months.at(int(month-num) - 1) + ", " + year
 }
 
+#let cert-detail-parts(cert, strings) = (
+  ..if cert.at("date", default: "") != "" {
+    (format-cert-date(cert.date, strings.months),)
+  },
+  ..if "hours" in cert {
+    (str(cert.hours) + "h",)
+  },
+)
+
 #let render-cert-entry(cert, strings) = [
-  #let detail-parts = (
-    if cert.at("date", default: "") != "" {
-      format-cert-date(cert.date, strings.months)
-    },
-    if "hours" in cert { str(cert.hours) + "h" },
-  ).filter(part => part != none)
+  #let detail-parts = cert-detail-parts(cert, strings)
   #let detail = if detail-parts.len() > 0 {
     "(" + detail-parts.join(", ") + ")"
   } else {
@@ -94,35 +107,38 @@
   #h(0.5em)_#cert.issuer#if detail != "" { " " + detail }_ \
 ]
 
-#let build-certifications(certifications, strings) = if (
-  certifications.len() > 0
-) [
-  == #strings.certifications
-  #certifications.map(cert => render-cert-entry(cert, strings)).join()
+#let build-certifications(certifications, strings) = {
+  if certifications.len() == 0 { return }
+
+  [== #strings.certifications]
+  certifications.map(cert => render-cert-entry(cert, strings)).join()
+}
+
+#let render-reference(ref) = [
+  *#ref.name* - #emph[#ref.title] \
+  #ref.description \
+  #icon("email")#link("mailto:" + ref.email)[#raw(ref.email)]#if (
+    "phone" in ref
+  ) [ | #ref.phone] \
 ]
 
-#let build-references(refs, strings) = if (refs.len() > 0) {
-  let entries = refs.map(ref => [
-    *#ref.name* - #emph[#ref.title] \
-    #ref.description \
-    #icon("email")#link("mailto:" + ref.email)[#raw(ref.email)]#if (
-      "phone" in ref
-    ) [ | #ref.phone] \
-  ])
-  [
-    == #strings.references
-    #entries.join(content-separator())
-  ]
+#let build-references(refs, strings) = {
+  if refs.len() == 0 { return }
+
+  [== #strings.references]
+  refs.map(render-reference).join(content-separator())
 }
 
 #let build-sidebar(config, strings, locale-content) = [
-  == #strings.education
-  #(
+  #let education = (
     config
       .education
       .map(edu => build-edu-entry(edu, locale-content))
       .join(content-separator())
   )
+
+  == #strings.education
+  #education
 
   #bullet-list-section(config, "skills", strings.skills)
 
