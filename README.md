@@ -1,27 +1,20 @@
 # annt's CV
 
-## Architecture
+Multilingual CV/résumé generator built with Typst.
 
-- `src/profile.yaml` - Single source of truth for facts (dates, companies, etc.)
-- `src/locales/{lang}.yaml` - Language-specific content (titles, descriptions)
-- `src/languages.yaml` - Central language configuration
-
-## Quick Start
+## Build
 
 ```bash
-./bin/cv help # see all options
+nix run . -- build-all
 ```
 
-## Editing
+PDFs are written to `out/`.
 
-- `src/profile.yaml` - Add/update jobs, education, skills, etc.
-- `src/locales/en.yaml` - English descriptions and titles
-- `src/locales/es.yaml` - Spanish ...
-- `src/languages.yaml` - Language configuration
+Build one language:
 
-## Adding Languages
+```bash
+nix run . -- build en
+nix run . -- build es
+```
 
-1. Add language to `src/languages.yaml`
-2. Add UI strings to `src/i18n.yaml`
-3. Create `src/locales/{lang}.yaml`
-4. Run `./bin/cv validate` to verify
+Agent and development instructions live in `AGENTS.md`.
