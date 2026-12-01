@@ -1,4 +1,5 @@
 *.pdf
+!/certs/*.pdf
 .envrc
 .direnv
 CLAUDE.md
