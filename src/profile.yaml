@@ -213,6 +213,12 @@ certifications:
     date: "2025/11"
     hours: 3
 
+  - id: "i3week-speed-mentoring-2026"
+    name: "Speed Mentoring - i3week 2026"
+    issuer: "i3lab ESPOL / Universidad de Antioquia"
+    date: "2026/11"
+    evidence: "certs/2026-11_i3lab-espol_speed-mentoring.pdf"
+
   - id: "espol-fullstack-developer"
     name: "Full Stack Developer"
     issuer: "Coding Bootcamps ESPOL"
