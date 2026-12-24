@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
+# Requires Bash 5.3, which Nix provides.
 set -euo pipefail
+# Leave inherit_errexit off: with it, a failure inside ${ ...; } exits even in an `if`.
+shopt -s nullglob globstar dotglob
 
-readonly SRC_DIR="src"
-readonly OUTPUT_DIR="out"
-readonly CV_SRC="${SRC_DIR}/cv.typ"
-readonly OUTPUT_NAME="jago-cv"
-readonly DEFAULT_LANG="en"
+readonly SRC_DIR=src OUTPUT_DIR=out CERT_DIR=certs
+readonly CV_SRC=$SRC_DIR/cv.typ PROFILE=$SRC_DIR/profile.yaml
+readonly OUTPUT_NAME=jago-cv DEFAULT_LANG=en
 readonly TYPST_ARGS=(--root . --pdf-standard ua-1)
 
 # Each locale file defines a language.
-mapfile -t AVAILABLE_LANGS < <(find "${SRC_DIR}/locales" -name '*.yaml' -exec basename {} .yaml \; | sort)
-readonly AVAILABLE_LANGS
+AVAILABLE_LANGS=("$SRC_DIR"/locales/*.yaml)
+AVAILABLE_LANGS=("${AVAILABLE_LANGS[@]##*/}")
+readonly AVAILABLE_LANGS=("${AVAILABLE_LANGS[@]%.yaml}")
 
 die() {
 	printf '%s\n' "$*" >&2
@@ -85,7 +87,15 @@ validate_cert_evidence() {
 		[[ -f $file ]] || problem "Missing certificate evidence: $file"
 	done
 
-	return "$errors"
+	for file in "$CERT_DIR"/**; do
+		[[ -f $file ]] || continue
+		if [[ $file != "$CERT_DIR"/+([^/]) ]]; then
+			problem "Certificate evidence must live directly under $CERT_DIR/: $file"
+		elif [[ ! ${file##*/} =~ $filename_re ]]; then
+			problem "Invalid certificate evidence filename: $file"
+		fi
+		[[ -v linked[$file] ]] || problem "Unlinked certificate evidence: $file"
+	done
 }
 
 validate() {

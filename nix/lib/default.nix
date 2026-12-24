@@ -13,7 +13,6 @@
       runtimeInputs = with pkgs; [
         typst
         yq-go
-        findutils
       ];
       runtimeEnv = flake.lib.typstEnv pkgs;
       text = builtins.readFile (flake + "/bin/cv");
