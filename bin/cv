@@ -8,8 +8,8 @@ readonly CV_SRC=$SRC_DIR/cv.typ PROFILE=$SRC_DIR/profile.yaml
 readonly OUTPUT_NAME=jago-cv DEFAULT_LANG=en
 readonly TYPST_ARGS=(--root . --pdf-standard ua-1)
 readonly EVIDENCE_QUERY='{
-	let profile = yaml(sys.inputs.profile)
-	(profile.awards + profile.certifications).filter(e => "evidence" in e).map(e => e.evidence)
+    let profile = yaml(sys.inputs.profile)
+    (profile.awards + profile.certifications).filter(e => "evidence" in e).map(e => e.evidence)
 }'
 
 AVAILABLE_LANGS=("$SRC_DIR"/locales/*.yaml)
@@ -19,143 +19,143 @@ readonly AVAILABLE_LANGS=("${AVAILABLE_LANGS[@]%.yaml}")
 log() { printf '%s\n' "$*" >&2; }
 
 die() {
-	log "$@"
-	exit 1
+    log "$@"
+    exit 1
 }
 
 usage() {
-	cat >&2 <<-EOF
-		Usage: cv <command> [options]
+    cat >&2 <<EOF
+Usage: cv <command> [options]
 
-		Commands:
-		  build [lang]     Build the PDF for one language, or for all of them
-		  validate         Validate data consistency across languages
-		  watch [lang]     Rebuild on every change (default: $DEFAULT_LANG)
-		  help             Show this help message
+Commands:
+  build [lang]     Build the PDF for one language, or for all of them
+  validate         Validate data consistency across languages
+  watch [lang]     Rebuild on every change (default: $DEFAULT_LANG)
+  help             Show this help message
 
-		Available languages: ${AVAILABLE_LANGS[*]}
-	EOF
+Available languages: ${AVAILABLE_LANGS[*]}
+EOF
 }
 
 expect_args() {
-	local -i max=$1
-	shift
-	(($# <= max)) || die "Unexpected argument: ${*:max+1:1}. Run 'cv help' for usage."
+    local -i max=$1
+    shift
+    (($# <= max)) || die "Unexpected argument: ${*:max+1:1}. Run 'cv help' for usage."
 }
 
 expect_lang() {
-	local lang
-	for lang in "${AVAILABLE_LANGS[@]}"; do
-		[[ $lang == "$1" ]] && return
-	done
-	die "Unsupported language: $1. Available: ${AVAILABLE_LANGS[*]}"
+    local lang
+    for lang in "${AVAILABLE_LANGS[@]}"; do
+        [[ $lang == "$1" ]] && return
+    done
+    die "Unsupported language: $1. Available: ${AVAILABLE_LANGS[*]}"
 }
 
 # Typst only warns when a font is missing, so treat every warning as an error.
 compile_cv() {
-	local lang=$1 output_file=$2 messages
+    local lang=$1 output_file=$2 messages
 
-	messages=${ typst compile "${TYPST_ARGS[@]}" --format pdf --input lang="$lang" "$CV_SRC" "$output_file" 2>&1;} &&
-		[[ -z $messages ]] && return
-	log "$messages"
-	return 1
+    messages=${ typst compile "${TYPST_ARGS[@]}" --format pdf --input lang="$lang" "$CV_SRC" "$output_file" 2>&1;} &&
+        [[ -z $messages ]] && return
+    log "$messages"
+    return 1
 }
 
 build() {
-	local lang output_file
-	expect_args 1 "$@"
-	if (($#)); then
-		expect_lang "$1"
-	else
-		set -- "${AVAILABLE_LANGS[@]}"
-	fi
+    local lang output_file
+    expect_args 1 "$@"
+    if (($#)); then
+        expect_lang "$1"
+    else
+        set -- "${AVAILABLE_LANGS[@]}"
+    fi
 
-	mkdir -p "$OUTPUT_DIR"
-	for lang; do
-		output_file=$OUTPUT_DIR/$OUTPUT_NAME-$lang.pdf
-		compile_cv "$lang" "$output_file" || die "Build failed ($lang)"
-		log "Built: $output_file"
-	done
+    mkdir -p "$OUTPUT_DIR"
+    for lang; do
+        output_file=$OUTPUT_DIR/$OUTPUT_NAME-$lang.pdf
+        compile_cv "$lang" "$output_file" || die "Build failed ($lang)"
+        log "Built: $output_file"
+    done
 }
 
 problem() {
-	log "$@"
-	((errors += 1))
+    log "$@"
+    ((errors += 1))
 }
 
 validate_cert_evidence() {
-	local filename_re='^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?_[a-z0-9-]+_[a-z0-9-]+(_[a-z0-9-]+)?\.(pdf|png|jpe?g)$'
-	local file entries
-	local -a evidence=()
-	local -A linked=()
+    local filename_re='^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?_[a-z0-9-]+_[a-z0-9-]+(_[a-z0-9-]+)?\.(pdf|png|jpe?g)$'
+    local file entries
+    local -a evidence=()
+    local -A linked=()
 
-	if entries=${ typst eval --root . --format yaml --input profile="/$PROFILE" "$EVIDENCE_QUERY";}; then
-		mapfile -t evidence <<<"$entries"
-	else
-		problem "Cannot read certificate evidence from $PROFILE"
-	fi
+    if entries=${ typst eval --root . --format yaml --input profile="/$PROFILE" "$EVIDENCE_QUERY";}; then
+        mapfile -t evidence <<<"$entries"
+    else
+        problem "Cannot read certificate evidence from $PROFILE"
+    fi
 
-	for file in "${evidence[@]#- }"; do
-		[[ $file == "$CERT_DIR"/+([^/]) ]] || {
-			problem "Certificate evidence outside $CERT_DIR/: $file"
-			continue
-		}
-		linked[$file]=1
-		[[ -f $file ]] || problem "Missing certificate evidence: $file"
-	done
+    for file in "${evidence[@]#- }"; do
+        [[ $file == "$CERT_DIR"/+([^/]) ]] || {
+            problem "Certificate evidence outside $CERT_DIR/: $file"
+            continue
+        }
+        linked[$file]=1
+        [[ -f $file ]] || problem "Missing certificate evidence: $file"
+    done
 
-	for file in "$CERT_DIR"/**; do
-		[[ -f $file ]] || continue
-		if [[ $file != "$CERT_DIR"/+([^/]) ]]; then
-			problem "Certificate evidence must live directly under $CERT_DIR/: $file"
-		elif [[ ! ${file##*/} =~ $filename_re ]]; then
-			problem "Invalid certificate evidence filename: $file"
-		fi
-		[[ -v linked[$file] ]] || problem "Unlinked certificate evidence: $file"
-	done
+    for file in "$CERT_DIR"/**; do
+        [[ -f $file ]] || continue
+        if [[ $file != "$CERT_DIR"/+([^/]) ]]; then
+            problem "Certificate evidence must live directly under $CERT_DIR/: $file"
+        elif [[ ! ${file##*/} =~ $filename_re ]]; then
+            problem "Invalid certificate evidence filename: $file"
+        fi
+        [[ -v linked[$file] ]] || problem "Unlinked certificate evidence: $file"
+    done
 }
 
 validate() {
-	local lang
-	local -i errors=0
-	expect_args 0 "$@"
+    local lang
+    local -i errors=0
+    expect_args 0 "$@"
 
-	log "Validating data consistency..."
-	[[ -f $PROFILE ]] || problem "Missing: $PROFILE"
-	validate_cert_evidence
-	for lang in "${AVAILABLE_LANGS[@]}"; do
-		compile_cv "$lang" /dev/null || problem "Compilation failed: $lang"
-	done
+    log "Validating data consistency..."
+    [[ -f $PROFILE ]] || problem "Missing: $PROFILE"
+    validate_cert_evidence
+    for lang in "${AVAILABLE_LANGS[@]}"; do
+        compile_cv "$lang" /dev/null || problem "Compilation failed: $lang"
+    done
 
-	((errors == 0)) || die "Validation failed with $errors error(s)"
-	log "Validation passed"
+    ((errors == 0)) || die "Validation failed with $errors error(s)"
+    log "Validation passed"
 }
 
 watch() {
-	local lang=${1-$DEFAULT_LANG}
-	expect_args 1 "$@"
-	expect_lang "$lang"
+    local lang=${1-$DEFAULT_LANG}
+    expect_args 1 "$@"
+    expect_lang "$lang"
 
-	mkdir -p "$OUTPUT_DIR"
-	log "Watching for changes ($lang)..."
-	exec typst watch "${TYPST_ARGS[@]}" --input lang="$lang" "$CV_SRC" "$OUTPUT_DIR/$OUTPUT_NAME-$lang.pdf"
+    mkdir -p "$OUTPUT_DIR"
+    log "Watching for changes ($lang)..."
+    exec typst watch "${TYPST_ARGS[@]}" --input lang="$lang" "$CV_SRC" "$OUTPUT_DIR/$OUTPUT_NAME-$lang.pdf"
 }
 
 main() {
-	local command=${1-help}
-	(($# == 0)) || shift
+    local command=${1-help}
+    (($# == 0)) || shift
 
-	case $command in
-	help | --help | -h)
-		expect_args 0 "$@"
-		usage
-		;;
-	build | validate | watch)
-		((${#AVAILABLE_LANGS[@]})) || die "No locale files in $SRC_DIR/locales. Run cv from the repository root."
-		"$command" "$@"
-		;;
-	*) die "Unknown command: $command. Run 'cv help' for usage." ;;
-	esac
+    case $command in
+    help | --help | -h)
+        expect_args 0 "$@"
+        usage
+        ;;
+    build | validate | watch)
+        ((${#AVAILABLE_LANGS[@]})) || die "No locale files in $SRC_DIR/locales. Run cv from the repository root."
+        "$command" "$@"
+        ;;
+    *) die "Unknown command: $command. Run 'cv help' for usage." ;;
+    esac
 }
 
 main "$@"

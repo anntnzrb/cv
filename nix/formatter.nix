@@ -14,6 +14,7 @@ nixfmt-tree.override {
     shfmt = {
       command = lib.getExe shfmt;
       options = [
+        "-i=4"
         "-s"
         "-w"
       ];
