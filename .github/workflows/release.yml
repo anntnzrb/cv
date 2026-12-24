@@ -7,8 +7,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release
+
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   bump:
+    needs: check
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.semver.outputs.version }}
