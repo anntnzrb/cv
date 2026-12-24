@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Requires Bash 5.3, which Nix provides.
 set -euo pipefail
 # Leave inherit_errexit off: with it, a failure inside ${ ...; } exits even in an `if`.
 shopt -s nullglob globstar dotglob
@@ -9,7 +8,6 @@ readonly CV_SRC=$SRC_DIR/cv.typ PROFILE=$SRC_DIR/profile.yaml
 readonly OUTPUT_NAME=jago-cv DEFAULT_LANG=en
 readonly TYPST_ARGS=(--root . --pdf-standard ua-1)
 
-# Each locale file defines a language.
 AVAILABLE_LANGS=("$SRC_DIR"/locales/*.yaml)
 AVAILABLE_LANGS=("${AVAILABLE_LANGS[@]##*/}")
 readonly AVAILABLE_LANGS=("${AVAILABLE_LANGS[@]%.yaml}")
@@ -59,7 +57,6 @@ build() {
 	done
 }
 
-# Counts into the `errors` variable of the calling validation.
 problem() {
 	log "$@"
 	((errors += 1))
