@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Leave inherit_errexit off: with it, a failure inside ${ ...; } exits even in an `if`.
+# Leave inherit_errexit off: ${ ...; } runs in this shell, so a handled failure inside it would exit the script.
 shopt -s nullglob globstar dotglob
 
 readonly SRC_DIR=src OUTPUT_DIR=out CERT_DIR=certs
@@ -85,6 +85,7 @@ validate_cert_evidence() {
 	local -a evidence
 	local -A linked=()
 
+	# shellcheck disable=SC2312
 	mapfile -t evidence < <(yq eval '(.awards + .certifications)[] | select(.evidence) | .evidence' "$PROFILE")
 	wait "$!" || problem "Cannot read certificate evidence from $PROFILE"
 

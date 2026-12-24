@@ -14,6 +14,11 @@
         yq-go
       ];
       runtimeEnv = flake.lib.typstEnv pkgs;
+      extraShellCheckFlags = [ "--enable=all" ];
+      excludeShellChecks = [
+        "SC2250"
+        "SC2310"
+      ];
       text = builtins.readFile (flake + "/bin/cv");
     };
 }
