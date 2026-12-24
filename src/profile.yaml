@@ -117,6 +117,7 @@ certifications:
     issuer: "LinkedIn Learning"
     date: "2024/06"
     hours: 4
+    credential_id: "52fcfa59c6c581b1d7a606ffefb6ead5806c89f43eee8d9e29a90ea283d62ba3"
     evidence: "certs/2024-06-15_linkedin-learning_github-career-essentials.pdf"
 
   - id: "docker-foundations"
@@ -124,6 +125,7 @@ certifications:
     issuer: "Docker"
     date: "2024/06"
     hours: 3
+    credential_id: "dac0ce7622118eef74b2442bf46442947e19b5f6a5c805f494f8a1f04bdf20a0"
     evidence: "certs/2024-06-16_docker_docker-foundations.pdf"
 
   - id: "github-actions"
@@ -214,6 +216,7 @@ certifications:
     issuer: "Escuela Superior Politécnica del Litoral"
     date: "2024/08"
     hours: 40
+    credential_id: "5a586a6459804d6a8f145f37b13822b9"
     evidence: "certs/2024-08-17_espol_r-para-la-investigacion.pdf"
 
   - id: "academic-writing"
@@ -221,6 +224,7 @@ certifications:
     issuer: "Escuela Superior Politécnica del Litoral"
     date: "2024/08"
     hours: 20
+    credential_id: "cbe7a83b6efe479ea3f4426fbea12d43"
     evidence: "certs/2024-08-23_espol_mooc-escritura-academica.pdf"
 
   - id: "scala-intro"
@@ -244,6 +248,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    credential_id: "91171d8f-c14a-4bd2-bc5b-d4f0721b35bd"
     evidence: "certs/2025-06-09_platzi_backend-rust.pdf"
 
   - id: "backend-intro"
@@ -251,6 +256,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    credential_id: "84181a46-c230-46b1-8bdc-9e6f014911c5"
     evidence: "certs/2025-06-08_platzi_introduccion-desarrollo-backend.pdf"
 
   - id: "n8n-cert"
@@ -258,6 +264,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 9
+    credential_id: "2d74627c-c2c7-4f69-827d-37288925a9ae"
     evidence: "certs/2025-06-08_platzi_n8n.pdf"
 
   - id: "fastapi-cert"
@@ -265,6 +272,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 19
+    credential_id: "99997c12-c5d8-4b48-8740-d78c44ff55c4"
     evidence: "certs/2025-06-10_platzi_fastapi.pdf"
 
   - id: "django-cert"
@@ -272,6 +280,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 22
+    credential_id: "75a45a1b-002e-4da7-b805-84ee6b1bbefe"
     evidence: "certs/2025-06-10_platzi_django.pdf"
 
   - id: "copilot-cert"
@@ -279,6 +288,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 9
+    credential_id: "4aeacf51-d0cd-43bf-b6ad-bc122942143d"
     evidence: "certs/2025-06-12_platzi_microsoft-copilot.pdf"
 
   - id: "java-sql"
@@ -286,6 +296,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 15
+    credential_id: "21270af7-af0b-4fc1-b9ab-f46b1a78ecbc"
     evidence: "certs/2025-06-12_platzi_java-se-sql-bases-de-datos.pdf"
 
   - id: "react-cert"
@@ -293,6 +304,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 19
+    credential_id: "3c1a793d-2e32-4a77-a279-d202cb98e387"
     evidence: "certs/2025-06-19_platzi_reactjs.pdf"
 
   - id: "dotnet-intro"
@@ -300,6 +312,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    credential_id: "2875ddbc-7417-4c7c-8d92-9e95ab3e6c7a"
     evidence: "certs/2025-06-22_platzi_introduccion-dotnet-csharp.pdf"
 
   - id: "mcp"
@@ -307,6 +320,7 @@ certifications:
     issuer: "Platzi"
     date: "2025/07"
     hours: 11
+    credential_id: "d857736c-2a75-4144-b244-ff63339c09b1"
     evidence: "certs/2025-07-17_platzi_mcp.pdf"
 
   - id: "techstars-mentor"
@@ -321,6 +335,7 @@ certifications:
     issuer: "Capacítate para el Empleo"
     date: "2025/10"
     hours: 103
+    credential_id: "B7A0BA78-CA7E-4102-BF02-A6A71A7D7D85"
     evidence: "certs/2025-10-21_capacitate-para-el-empleo_tecnico-reparacion-computo.pdf"
 
   - id: "i3week-speed-mentoring"
@@ -335,6 +350,7 @@ certifications:
     issuer: "Coding Bootcamps ESPOL"
     date: "2026/01"
     hours: 280
+    credential_id: "f4e205a9-f899-4a87-984e-337f32bb59a3"
     evidence: "certs/2026-01-24_espol_full-stack-developer.pdf"
 
   - id: "linux-unhatched"
