@@ -17,4 +17,6 @@ nix run . -- build en
 nix run . -- build es
 ```
 
+Content and layout practices, with their sources, live in [`docs/resume-guidelines.md`](docs/resume-guidelines.md).
+
 Agent and development instructions live in `AGENTS.md`.
