@@ -1,6 +1,3 @@
-# Base profile with immutable facts only
-# This is the single source of truth for structural data
-
 contacts:
   name: Juan Antonio González Orbe
   email: anntnzrb@proton.me
@@ -8,12 +5,33 @@ contacts:
   location: Ecuador
   linkedin:
     url: https://www.linkedin.com/in/anntnzrb
-    displayText: anntnzrb
+    displayText: "linkedin.com/in/anntnzrb"
   github:
     url: https://github.com/anntnzrb
-    displayText: "anntnzrb"
+    displayText: "github.com/anntnzrb"
 
 jobs:
+  - id: "espoltech-odoo"
+    company:
+      name: ESPOLTECH EP
+      link: "https://www.espol-tech.espol.edu.ec"
+    product:
+      name: Odoo ERP
+    from: "2026-02"
+    to: "present"
+    tags: ["Odoo", "Python", "FastAPI", ".NET"]
+    location: "Guayaquil, Ecuador"
+  - id: "i3lab-smart-mobility"
+    company:
+      name: "Escuela Superior Politécnica del Litoral (ESPOL)"
+      link: "https://www.espol.edu.ec"
+    product:
+      name: "Movilización Inteligente, InnovAcción"
+    from: "2026-09"
+    to: "2026-12"
+    hidden: true
+    tags: ["Prototyping", "Technical Support", "Documentation"]
+    location: "Guayaquil, Ecuador"
   - id: "espoltech-fullstack"
     company:
       name: ESPOLTECH EP
@@ -21,8 +39,8 @@ jobs:
     product:
       name: Aliados Estratégicos
     from: "2025-05"
-    to: "present"
-    tags: [".NET", "C#", "React", "Next.js", "IBM DB2"]
+    to: "2026-01"
+    tags: [".NET", "C#", "TypeScript", "React", "Next.js", "IBM DB2"]
     location: "Guayaquil, Ecuador"
 
   - id: "i3lab-espol-active-community"
@@ -66,6 +84,13 @@ education:
     to: "2025"
     location: "Guayaquil, Ecuador"
     
+  - id: "espol-fullstack-bootcamp"
+    place:
+      name: "Coding Bootcamps ESPOL"
+      link: "https://bootcamps.espol.edu.ec"
+    from: "2025"
+    to: "2025"
+    location: "Guayaquil, Ecuador"
   - id: "humboldt-school"
     place:
       name: "Colegio Alemán Humboldt de Guayaquil"
@@ -74,34 +99,13 @@ education:
     to: "2018"
     location: "Guayaquil, Ecuador"
 
-  - id: "espol-fullstack-bootcamp"
-    place:
-      name: "Coding Bootcamps ESPOL"
-      link: "https://bootcamps.espol.edu.ec"
-    from: "2025"
-    to: "2025"
-    location: "Guayaquil, Ecuador"
-
 skills:
-  - Java
-  - C/C++
-  - Python
-  - Nix
-  - Rust
-  - Haskell
-  - Go
-  - Shell Scripting
-  - ML (Python)
-  - AI Prompt Engineering
-
-technologies:
-  - Linux
-  - Docker
-  - Git
-  - .NET
-  - Drupal
-  - GitHub
-
+  - id: "programming"
+    items: ["Python", "C#", "TypeScript", "Java", "Rust", "Go", "C/C++", "Haskell", "Nix", "Shell", "ML (Python)"]
+  - id: "frameworks"
+    items: ["Odoo", "FastAPI", "ASP.NET Core", "React", "Next.js", "Drupal"]
+  - id: "platforms"
+    items: ["Linux", "Docker", "Git", "GitHub", "IBM DB2"]
 languages:
   - id: "spanish"
     level: "Native"
@@ -110,120 +114,294 @@ languages:
   - id: "german"
     level: "Intermediate-B2"
 
+awards:
+  - id: "innovaccion-2025"
+    name: "Ganador de InnovAcción, sexta edición, con el equipo ESPOL Active Community"
+    issuer: "I3LAB ESPOL"
+    date: "2025/12"
+    credential_id: "d7c28b31-8b8a-4446-b2ae-782fc4a0156d"
+    evidence: "certs/2025-12-17_espol_innovaccion-ganador.png"
+
 certifications:
   - id: "github-career-essentials"
     name: "Career Essentials in GitHub Professional Certificate"
     issuer: "LinkedIn Learning"
     date: "2024/06"
     hours: 4
+    credential_id: "52fcfa59c6c581b1d7a606ffefb6ead5806c89f43eee8d9e29a90ea283d62ba3"
+    evidence: "certs/2024-06-15_linkedin-learning_github-career-essentials.pdf"
+    hidden: true
 
   - id: "docker-foundations"
     name: "Docker Foundations Professional Certificate"
     issuer: "Docker"
     date: "2024/06"
     hours: 3
+    credential_id: "dac0ce7622118eef74b2442bf46442947e19b5f6a5c805f494f8a1f04bdf20a0"
+    evidence: "certs/2024-06-16_docker_docker-foundations.pdf"
+    hidden: true
+
+  - id: "github-actions"
+    name: "Practical GitHub Actions"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "4a8fd673e28a3bd2d8ff7cfc9b28fadcfe124aef7ea344c6046948f4188da401"
+    evidence: "certs/2024-06-15_linkedin-learning_github-actions.pdf"
+    hidden: true
+
+  - id: "github-project-management"
+    name: "Practical GitHub Project Management and Collaboration"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "04d7a85fc0e65c74215896b64895206fe10e32190f256cd0fe1f394b97d8b5af"
+    evidence: "certs/2024-06-15_linkedin-learning_github-project-management.pdf"
+    hidden: true
+
+  - id: "github-project-management-pmi"
+    name: "Practical GitHub Project Management and Collaboration (PMI)"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "d889e4139736c4d2942700866a99da3bffb98317a01403b247cc8e724d27a215"
+    evidence: "certs/2024-06-15_linkedin-learning_github-project-management-pmi.pdf"
+    hidden: true
+
+  - id: "github-copilot"
+    name: "Practical GitHub Copilot"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "77c86c3b9f93e667e467c3b90e0672f2e4e087bc9065fe5ccf1121d13b2b083b"
+    evidence: "certs/2024-06-15_linkedin-learning_github-copilot.pdf"
+    hidden: true
+
+  - id: "github-code-search"
+    name: "Practical GitHub Code Search"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    credential_id: "35319084ddb0853565a25265e2d567863120d9aa2a5e0ce8a65c50b9cbe86719"
+    evidence: "certs/2024-06-15_linkedin-learning_github-code-search.pdf"
+    hidden: true
+
+  - id: "ubuntu-basics"
+    name: "Ubuntu Linux: Operating System Basics"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "347a8ef9af45e3212975bc1ddcee0b83fea24b17bb7adf772bcb689fb113e4a8"
+    evidence: "certs/2024-06-15_linkedin-learning_ubuntu-linux-basics.pdf"
+    hidden: true
+
+  - id: "learning-docker"
+    name: "Learning Docker"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "dd9c4de937ece86ad9cf94dcc6c98d2ebe19ec0cb4b132c307f23942a9237fe5"
+    evidence: "certs/2024-06-15_linkedin-learning_learning-docker.pdf"
+    hidden: true
+
+  - id: "docker-first-project"
+    name: "Docker: Your First Project"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    credential_id: "927df92e46d6216140d336493968e3361c44c609d42940a5a15e3d422aa387e8"
+    evidence: "certs/2024-06-16_linkedin-learning_docker-your-first-project.pdf"
+    hidden: true
+
+  - id: "docker-compose"
+    name: "Learning Docker Compose"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    credential_id: "056d5a7660ca65f47a3178968d668a0956fc95c6dd6f037e5703fb70cb09d157"
+    evidence: "certs/2024-06-16_linkedin-learning_learning-docker-compose.pdf"
+    hidden: true
+
+  - id: "learning-cpp"
+    name: "Learning C++"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 3
+    credential_id: "e4633ac1138733de4f99a8167f52cb15752efc31662bc3c20734cf143b813a2e"
+    evidence: "certs/2024-06-17_linkedin-learning_learning-cpp.pdf"
+    hidden: true
+
+  - id: "cpp-neural-networks"
+    name: "C++: Construye redes neuronales"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    credential_id: "d20c374d53813207105e1db03231723c92666799db01453661a61b64d66d2487"
+    evidence: "certs/2024-06-19_linkedin-learning_cpp-redes-neuronales.pdf"
+    hidden: true
 
   - id: "r-research"
     name: "R para la Investigación"
     issuer: "Escuela Superior Politécnica del Litoral"
     date: "2024/08"
     hours: 40
+    credential_id: "5a586a6459804d6a8f145f37b13822b9"
+    evidence: "certs/2024-08-17_espol_r-para-la-investigacion.pdf"
 
   - id: "academic-writing"
     name: "MOOC Escritura Académica"
     issuer: "Escuela Superior Politécnica del Litoral"
     date: "2024/08"
     hours: 20
+    credential_id: "cbe7a83b6efe479ea3f4426fbea12d43"
+    evidence: "certs/2024-08-23_espol_mooc-escritura-academica.pdf"
+    hidden: true
+
+  - id: "scala-intro"
+    name: "Introduction to Scala"
+    issuer: "LinkedIn Learning"
+    date: "2024/08"
+    hours: 1
+    credential_id: "86cde9ab531094e7136d23ffbfb0e3c854eb269277182ea45923c598e28ec783"
+    evidence: "certs/2024-08-09_linkedin-learning_introduction-to-scala.pdf"
+    hidden: true
+
+  - id: "rust-leptos"
+    name: "Full-Stack Web Applications with Rust and Leptos"
+    issuer: "LinkedIn Learning"
+    date: "2024/08"
+    hours: 1
+    credential_id: "23ede6c7bba7bdc0b038c57a4cc714c5b9c3387687b5f65da72b221069bb6b80"
+    evidence: "certs/2024-08-10_linkedin-learning_full-stack-rust-leptos.pdf"
+    hidden: true
 
   - id: "rust-backend"
     name: "Backend con Rust: Bases de Datos, Controladores y Templates"
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    credential_id: "91171d8f-c14a-4bd2-bc5b-d4f0721b35bd"
+    evidence: "certs/2025-06-09_platzi_backend-rust.pdf"
 
   - id: "backend-intro"
     name: "Introducción al Desarrollo Backend"
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    credential_id: "84181a46-c230-46b1-8bdc-9e6f014911c5"
+    evidence: "certs/2025-06-08_platzi_introduccion-desarrollo-backend.pdf"
+    hidden: true
 
   - id: "n8n-cert"
     name: "N8N"
     issuer: "Platzi"
     date: "2025/06"
     hours: 9
+    credential_id: "2d74627c-c2c7-4f69-827d-37288925a9ae"
+    evidence: "certs/2025-06-08_platzi_n8n.pdf"
+    hidden: true
 
   - id: "fastapi-cert"
     name: "FastAPI"
     issuer: "Platzi"
     date: "2025/06"
     hours: 19
+    credential_id: "99997c12-c5d8-4b48-8740-d78c44ff55c4"
+    evidence: "certs/2025-06-10_platzi_fastapi.pdf"
 
   - id: "django-cert"
     name: "Django"
     issuer: "Platzi"
     date: "2025/06"
     hours: 22
+    credential_id: "75a45a1b-002e-4da7-b805-84ee6b1bbefe"
+    evidence: "certs/2025-06-10_platzi_django.pdf"
 
   - id: "copilot-cert"
     name: "Microsoft Copilot"
     issuer: "Platzi"
     date: "2025/06"
     hours: 9
+    credential_id: "4aeacf51-d0cd-43bf-b6ad-bc122942143d"
+    evidence: "certs/2025-06-12_platzi_microsoft-copilot.pdf"
+    hidden: true
 
   - id: "java-sql"
     name: "Java SE: SQL y Bases de Datos"
     issuer: "Platzi"
     date: "2025/06"
     hours: 15
+    credential_id: "21270af7-af0b-4fc1-b9ab-f46b1a78ecbc"
+    evidence: "certs/2025-06-12_platzi_java-se-sql-bases-de-datos.pdf"
 
   - id: "react-cert"
     name: "React.js"
     issuer: "Platzi"
     date: "2025/06"
     hours: 19
+    credential_id: "3c1a793d-2e32-4a77-a279-d202cb98e387"
+    evidence: "certs/2025-06-19_platzi_reactjs.pdf"
 
   - id: "dotnet-intro"
     name: "Introducción a .NET con C#"
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    credential_id: "2875ddbc-7417-4c7c-8d92-9e95ab3e6c7a"
+    evidence: "certs/2025-06-22_platzi_introduccion-dotnet-csharp.pdf"
 
   - id: "mcp"
     name: "MCP"
     issuer: "Platzi"
     date: "2025/07"
     hours: 11
+    credential_id: "d857736c-2a75-4144-b244-ff63339c09b1"
+    evidence: "certs/2025-07-17_platzi_mcp.pdf"
+    hidden: true
 
   - id: "techstars-mentor"
     name: "Techstars Startup Weekend Guayaquil - Certificado de Mentor"
     issuer: "I3LAB ESPOL"
     date: "2025/09"
     hours: 4
+    evidence: "certs/2025-09_i3lab_techstars-startup-weekend-mentor.pdf"
 
   - id: "capacitate-pc-repair"
     name: "Técnico en instalación y reparación de equipo de cómputo"
     issuer: "Capacítate para el Empleo"
-    date: "2025/09"
-    hours: 130
+    date: "2025/10"
+    hours: 103
+    credential_id: "B7A0BA78-CA7E-4102-BF02-A6A71A7D7D85"
+    evidence: "certs/2025-10-21_capacitate-para-el-empleo_tecnico-reparacion-computo.pdf"
+    hidden: true
 
   - id: "i3week-speed-mentoring"
     name: "Speed Mentoring - i3week"
     issuer: "i3lab ESPOL / Universidad de Antioquia"
     date: "2025/11"
     hours: 3
+    evidence: "certs/2025-11_i3lab_speed-mentoring.pdf"
+    hidden: true
 
   - id: "i3week-speed-mentoring-2026"
     name: "Speed Mentoring - i3week 2026"
     issuer: "i3lab ESPOL / Universidad de Antioquia"
     date: "2026/11"
     evidence: "certs/2026-11_i3lab-espol_speed-mentoring.pdf"
+    hidden: true
 
   - id: "espol-fullstack-developer"
     name: "Full Stack Developer"
     issuer: "Coding Bootcamps ESPOL"
     date: "2026/01"
     hours: 280
+    credential_id: "f4e205a9-f899-4a87-984e-337f32bb59a3"
+    evidence: "certs/2026-01-24_espol_full-stack-developer.pdf"
+    hidden: true
+
+  - id: "linux-unhatched"
+    name: "Linux Unhatched"
+    issuer: "Cisco Networking Academy"
+    date: "2026/02"
+    credential_id: "8fb9eda1-717b-467e-aef6-34e074132e9a"
+    evidence: "certs/2026-02-10_cisco_linux-unhatched.pdf"
+    hidden: true
 
   - id: "espol-power-bi"
     name: "Inteligencia de negocios con Power BI (Básico e Intermedio)"
@@ -232,16 +410,3 @@ certifications:
     hours: 32
     credential_id: "C2026-06703-7354"
     evidence: "certs/2026-10-15_espol_power-bi-basico-intermedio.pdf"
-
-references:
-  - id: "veronica-duarte"
-    name: "Verónica Duarte"
-    email: "vealduart@espol.edu.ec"
-    title: "Professor and Data Scientist - FIEC, ESPOL"
-    description: "PhD in ICT, Expert in software development and data analysis"
-    
-  - id: "enrique-pelaez"
-    name: "Enrique Peláez"
-    email: "epelaez@espol.edu.ec"
-    title: "Professor and IT Specialist - FIEC, ESPOL"
-    description: "PhD in Electrical & Computing Engineering, AI expert"

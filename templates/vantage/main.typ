@@ -5,20 +5,22 @@
 )
 
 #let icon(name, shift: theme.icon-shift.default) = {
-  box(baseline: shift, height: 10pt, image("/assets/icons/" + name + ".svg"))
+  pdf.artifact(box(baseline: shift, height: 10pt, image(
+    "/assets/icons/" + name + ".svg",
+  )))
   h(3pt)
 }
 
 #let find-me(services) = [
-  #set text(size: 8pt)
+  #set text(size: 10pt)
   #(
     services
       .map(service => [
         #icon(service.name, shift: theme.icon-shift.contact)
-        #if "display" in service {
+        #if "link" in service {
           link(service.link)[#service.display]
         } else {
-          link(service.link)
+          service.display
         }
       ])
       .join(h(10pt))
@@ -26,7 +28,7 @@
 ]
 
 #let term(period, location) = [
-  #set text(size: 9pt)
+  #set text(size: 10pt)
   #icon("calendar") #period #h(1fr) #icon("location") #location
 ]
 
@@ -35,59 +37,62 @@
   #link(dest, content)
 ]
 
+#let space = (line: 0.6em, group: 0.75em, entry: 1.25em, section: 1.7em)
+
 #let setup-styles(body) = {
-  set text(size: 9.8pt, font: "PT Sans")
-  set page(margin: (x: 1.2cm, y: 1.2cm))
+  set page(paper: "a4", margin: 1.9cm)
+  set text(size: 10.5pt, font: "Source Sans 3", hyphenate: false)
+  set par(
+    leading: space.line,
+    spacing: space.group,
+    justify: false,
+    linebreaks: "optimized",
+  )
+  set list(indent: 0pt, body-indent: 0.6em, spacing: space.line)
 
-  show heading.where(level: 1): it => text(16pt, [#{ it.body } #v(1pt)])
+  show heading.where(level: 1): set text(size: 20pt)
+  show heading.where(level: 1): set block(above: 0pt, below: 12pt)
 
-  show heading.where(level: 2): it => text(fill: theme.primary, [
-    #{ it.body }
-    #v(-7pt)
-    #line(length: 100%, stroke: 0.5pt + theme.primary)
-  ])
+  show heading.where(level: 2): it => block(
+    above: space.section,
+    below: space.group,
+    width: 100%,
+    sticky: true,
+    stroke: (bottom: 0.5pt + theme.primary),
+    inset: (bottom: 4pt),
+    text(size: 12.5pt, fill: theme.primary, it.body),
+  )
 
-  show heading.where(level: 3): it => text(it.body)
-
-  show heading.where(level: 4): it => text(fill: theme.primary, it.body)
+  show heading.where(level: 3): set text(size: 10.5pt)
+  show heading.where(level: 3): set block(
+    above: 0pt,
+    below: space.line,
+    sticky: true,
+  )
 
   body
 }
-
-#let two-column-layout(left-side, right-side) = grid(
-  columns: (7fr, 4fr),
-  column-gutter: 2em,
-  left-side, right-side,
-)
 
 #let vantage(
   name: "",
   position: none,
   links: (),
   tagline: [],
-  left-side,
-  right-side,
+  body,
 ) = {
-  set document(title: name + "'s CV", author: name)
+  set document(title: name + " - CV", author: name)
 
   [= #name]
 
   if position != none and position != "" {
-    text(12pt, weight: "medium", [#position])
-    v(0pt)
+    block(above: 0pt, below: 12pt, text(size: 12pt, position))
   }
 
   if links.len() > 0 {
-    find-me(links)
+    block(above: 0pt, below: 14pt, find-me(links))
   }
 
-  v(6pt)
-  tagline
+  block(above: 0pt, below: space.section, tagline)
 
-  two-column-layout(left-side, right-side)
-}
-
-#let page-two(left-side, right-side) = {
-  pagebreak()
-  two-column-layout(left-side, right-side)
+  body
 }

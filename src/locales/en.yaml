@@ -1,60 +1,91 @@
-# English-specific translatable content
-
 contacts:
   title: "Bachelor of Science in Computer Science"
 
 position: "Software Developer"
 
-tagline: "Computer Science graduate passionate about diverse programming languages and agentic AI tools. I enjoy free and open source software and contributing to it, with hands-on experience in software development. I seek to apply my knowledge where I can contribute to meaningful projects, continue exploring new technologies, and collaborate on open source initiatives."
+tagline: "Computer Science graduate building and integrating business systems: Odoo ERP and CRM, APIs and web applications with Python, C#/.NET and React."
 
 jobs:
+  espoltech-odoo:
+    position: "Odoo Developer"
+    description:
+      - "Develop and maintain the institution's Odoo ERP, focused on the CRM used across continuing education, graduate programs and corporate sales."
+      - "Integrated the ERP with Meta, WhatsApp, web forms and invoicing, using Python, FastAPI and .NET."
+      - "Built a public portal where client companies enroll their employees in courses, with national ID validation."
+      - "Built the link between online course sales and the CRM, which matches payments to leads, avoids duplicates and assigns sales advisors."
+      - "Created installment tracking that requires payment receipts, blocks enrollment until payment is complete and separates collected from expected revenue."
+      - "Built management dashboards for sales and funnel, with advisor and cohort goals that replaced spreadsheets."
+      - "Migrated custom modules from Odoo 17 to 19, and optimized WhatsApp channel loading with batching."
+  i3lab-smart-mobility:
+    position: "IT Support Specialist"
+    description:
+      - "Built a campus mobility console prototype on simulated data: map, bus occupancy, alerts and fleet planning."
+      - "Prototyped the management of BiciESPOL bikes, with QR loans, stock per station and usage statistics."
+      - "Supported the project's equipment, software and networks, and followed up on technical incidents."
+      - "Presented each increment to the project sponsor and refined the prototype with their feedback."
+      - "Advised the student team on services, costs, hosting options and hardware."
   espoltech-fullstack:
     position: "Full Stack Developer"
     description:
-      - "Build a .NET microservice from scratch with IBM DB2 database."
-      - "Develop the frontend using React and Next.js."
-      - "Adapt existing systems to provide data integration for the microservice."
-
+      - "Developed, as main author, the backend of the platform that manages ESPOL's partnerships with companies, in C#, ASP.NET Core and IBM DB2."
+      - "Built the APIs that combine ESPOL's data on internships, job openings, events and community projects."
+      - "Created the frontend in React and TypeScript, and continued it with a team in Next.js."
+      - "Built the first D3.js radar charts to analyze each company and compare several."
+      - "Implemented JWT authentication and role-based access on top of Microsoft Entra ID sign-in."
+      - "Replaced free-text fields with searchable catalogs, and automated the detection of existing agreements."
+      - "Co-developed the bulk import of activities from Excel and CSV, with validation and error reports."
   i3lab-espol-active-community:
     position: "IT Support Specialist"
     description:
-      - "Configure systems, peripherals and support equipment for the ESPOL Active Community project, ensuring operational development and testing environments."
-      - "Install and update software, drivers and system utilities for web and mobile platforms."
-      - "Develop technical reports, user manuals and support documentation."
-      - "Maintain source code version control and provide testing support before application updates."
+      - "Configured equipment and the development and testing environments for web and mobile platforms."
+      - "Wrote technical documentation and supported testing before application updates."
       
   espol-digital-transformation:
     position: "Digital Transformation Collaborator"
     description:
-      - "Implement and administer Google Classroom and other Google tools, facilitating access to online classes and collaborative work for a low-resource school."
-      - "Manage access to technological platforms, ensuring teachers and students can effectively use available tools."
-      - "Create and produce tutorial videos for YouTube on account creation, use of Google Sheets, Docs, Slides and other tools, improving the educational community's technological training."
+      - "Implemented Google Classroom and other Google tools at a low-resource school, and managed access."
+      - "Produced YouTube tutorials to train teachers and students."
       
   espol-web-developer:
     position: "Web Developer"
     description:
-      - "Initiate Drupal CRM implementation for SILAB's new web page (ESPOL Laboratory)."
-      - "Collaborate with designers to optimize user experience (UX) and user interface (UI), improving navigation for end users and administrators."
-      - "Develop and integrate new functionalities that increase the usability of the website."
+      - "Started the Drupal implementation of the new website for SILAB, an ESPOL laboratory."
+      - "Developed new features and improved navigation together with UX/UI designers."
 
 education:
   preposition: "in"
   espol-cs:
     degree: "Bachelor of Science"
     major: "Computer Science"
-    track: "ABET-Accredited | EUR-ACE Certified"
+    track: "Internationally accredited program: ABET and EUR-ACE"
     
   humboldt-school:
-    degree: "Bachiller in Ciencias"
-    major: ""
+    degree: "High School Diploma"
+    major: "Sciences"
     track: "German International Baccalaureate Program"
 
   espol-fullstack-bootcamp:
-    degree: "Bootcamp"
-    major: "Full Stack Developer"
-    track: "Full Stack Web Development"
+    degree: "Full Stack Developer Professional Certification"
+    major: ""
+    track: "280 hours of approved coursework, plus completed projects"
 
 languages:
   spanish: "Spanish (Native)"
   english: "English (Advanced-C1)"
   german: "German (Intermediate-B2)"
+awards:
+  innovaccion-2025:
+    name: "Winner of InnovAcción, sixth edition, with the ESPOL Active Community team"
+certifications:
+  espol-power-bi:
+    name: "Business Intelligence with Power BI (Basic and Intermediate)"
+  techstars-mentor:
+    name: "Mentor, Techstars Startup Weekend Guayaquil"
+  dotnet-intro:
+    name: "Introduction to .NET with C#"
+  java-sql:
+    name: "Java SE: SQL and Databases"
+  rust-backend:
+    name: "Backend with Rust: Databases, Controllers and Templates"
+  r-research:
+    name: "R for Research"

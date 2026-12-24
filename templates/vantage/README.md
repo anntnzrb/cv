@@ -4,7 +4,7 @@ An ATS friendly simple Typst CV template, originally inspired by [alta-typst by 
 
 ## Features
 
-- **Two-column layout**: Experience on the left and other important details on the right, organized for easy scanning.
+- **Single-column layout**: Sections follow one reading order for people and parsers.
 - **Customizable icons**: Add and replace icons to suit your personal style.
 - **Responsive design**: Adjusts well for various print formats.
 

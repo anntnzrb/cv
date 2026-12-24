@@ -7,8 +7,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release
+
 jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
   bump:
+    needs: check
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.semver.outputs.version }}
@@ -53,15 +60,11 @@ jobs:
     - uses: DeterminateSystems/magic-nix-cache-action@v15
       with:
         use-flakehub: false
-    - run: nix build .#cv-all
-    - uses: actions/upload-artifact@v7
-      with:
-        name: cv-pdfs-all
-        path: result/*.pdf
+    - run: nix build .#pdfs
     - name: Create release
       run: |
         gh release create "v${{ needs.bump.outputs.version }}" result/*.pdf \
-          --title "JAGO - CV v${{ needs.bump.outputs.version }}" \
+          --title "jago-cv v${{ needs.bump.outputs.version }}" \
           --generate-notes
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

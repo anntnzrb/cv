@@ -1,24 +1,23 @@
-{ pkgs, ... }:
-pkgs.nixfmt-tree.override {
-  settings = {
-    formatter = {
-      typstyle = {
-        command = "${pkgs.typstyle}/bin/typstyle";
-        options = [ "-i" ];
-        includes = [ "*.typ" ];
-      };
-      shfmt = {
-        command = "${pkgs.shfmt}/bin/shfmt";
-        options = [ "-w" ];
-        includes = [
-          "*.sh"
-          "bin/*"
-        ];
-      };
+{
+  lib,
+  nixfmt-tree,
+  shfmt,
+  typstyle,
+}:
+nixfmt-tree.override {
+  settings.formatter = {
+    typstyle = {
+      command = lib.getExe typstyle;
+      options = [ "-i" ];
+      includes = [ "*.typ" ];
+    };
+    shfmt = {
+      command = lib.getExe shfmt;
+      options = [
+        "-s"
+        "-w"
+      ];
+      includes = [ "bin/*" ];
     };
   };
-  runtimeInputs = [
-    pkgs.typstyle
-    pkgs.shfmt
-  ];
 }

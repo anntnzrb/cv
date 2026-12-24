@@ -1,5 +1,3 @@
-// Data loading and composition for the localized CV configuration.
-
 #let validate-language(lang, available-langs) = {
   if lang not in available-langs {
     panic({
@@ -11,6 +9,10 @@
     })
   }
 }
+
+#let visible(items) = items.filter(item => {
+  not item.at("hidden", default: false)
+})
 
 #let merge-localized(base-items, localized-items) = {
   base-items.map(item => item + localized-items.at(item.id, default: (:)))
@@ -46,7 +48,7 @@
     contact-link("email", contacts.email, prefix: "mailto:"),
     ..social-links,
     ..if "address" in contacts {
-      (contact-link("location", contacts.address),)
+      ((name: "location", display: contacts.address),)
     },
   ).filter(link => link != none)
 }
@@ -66,21 +68,20 @@
     links: contact-links(contacts),
     position: locale-content.position,
     tagline: locale-content.tagline,
-    jobs: merge-localized(base-profile.jobs, locale-content.jobs),
+    jobs: merge-localized(visible(base-profile.jobs), locale-content.jobs),
     education: merge-localized(
       base-profile.education,
       locale-content.education,
     ),
     skills: base-profile.skills,
-    technologies: base-profile.technologies,
     languages: localize-languages(
       base-profile.languages,
       locale-content.languages,
     ),
-    certifications: base-profile.certifications,
-    references: merge-localized(
-      base-profile.references,
-      locale-content.at("references", default: (:)),
+    awards: merge-localized(base-profile.awards, locale-content.awards),
+    certifications: merge-localized(
+      visible(base-profile.certifications),
+      locale-content.certifications,
     ),
   )
 }

@@ -4,3 +4,4 @@
 .direnv
 CLAUDE.md
 result
+__pycache__/
