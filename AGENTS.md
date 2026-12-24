@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI Agents when working with code in this repository.
+Bilingual CV built with Typst. The repository and its release PDFs are public.
 
 ## Project Overview
 
