@@ -31,7 +31,7 @@ jobs:
     product:
       name: "Movilización Inteligente, InnovAcción"
     from: "2026-09"
-    to: "present"
+    to: "2026-12"
     tags: ["Prototyping", "Technical Support", "Documentation"]
     location: "Guayaquil, Ecuador"
   - id: "espoltech-fullstack"
