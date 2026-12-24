@@ -61,69 +61,46 @@ build() {
 	done
 }
 
-validate_cert_evidence() {
-	local cert_dir="certs"
-	local filename_re='^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?_[a-z0-9-]+_[a-z0-9-]+(_[a-z0-9-]+)?\.(pdf|png|jpe?g)$'
-	local errors=0
-	local evidence file base
-	declare -A linked_evidence=()
+# Counts into the `errors` variable of the calling validation.
+problem() {
+	log "$@"
+	((errors += 1))
+}
 
-	while IFS= read -r evidence; do
-		[[ -n "$evidence" ]] || continue
-		if [[ ! "$evidence" =~ ^certs/[^/]+$ ]]; then
-			log "Certificate evidence outside certs/: ${evidence}"
-			errors=$((errors + 1))
+validate_cert_evidence() {
+	local filename_re='^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?_[a-z0-9-]+_[a-z0-9-]+(_[a-z0-9-]+)?\.(pdf|png|jpe?g)$'
+	local file
+	local -a evidence
+	local -A linked=()
+
+	mapfile -t evidence < <(yq eval '(.awards + .certifications)[] | select(.evidence) | .evidence' "$PROFILE")
+	wait "$!" || problem "Cannot read certificate evidence from $PROFILE"
+
+	for file in "${evidence[@]}"; do
+		if [[ $file != "$CERT_DIR"/+([^/]) ]]; then
+			problem "Certificate evidence outside $CERT_DIR/: $file"
 			continue
 		fi
-		linked_evidence["$evidence"]=1
-		[[ -f "$evidence" ]] || {
-			log "Missing certificate evidence: ${evidence}"
-			errors=$((errors + 1))
-		}
-	done < <(yq eval '(.awards + .certifications)[] | select(.evidence != null) | .evidence' "${SRC_DIR}/profile.yaml")
-
-	if [[ -d "$cert_dir" ]]; then
-		while IFS= read -r file; do
-			base=${file##*/}
-			if [[ ! "$file" =~ ^certs/[^/]+$ ]]; then
-				log "Certificate evidence must live directly under certs/: ${file}"
-				errors=$((errors + 1))
-			elif [[ ! "$base" =~ $filename_re ]]; then
-				log "Invalid certificate evidence filename: ${file}"
-				errors=$((errors + 1))
-			fi
-			if [[ -z ${linked_evidence[$file]:-} ]]; then
-				log "Unlinked certificate evidence: ${file}"
-				errors=$((errors + 1))
-			fi
-		done < <(find "$cert_dir" -type f | sort)
-	fi
+		linked[$file]=1
+		[[ -f $file ]] || problem "Missing certificate evidence: $file"
+	done
 
 	return "$errors"
 }
 
-validate_cv() {
+validate() {
+	local lang
+	local -i errors=0
+
 	log "Validating data consistency..."
-	local errors=0
-
-	[[ -f "${SRC_DIR}/profile.yaml" ]] || {
-		log "Missing: profile.yaml"
-		errors=$((errors + 1))
-	}
-
-	local cert_errors=0
-	validate_cert_evidence || cert_errors=$?
-	errors=$((errors + cert_errors))
-
+	[[ -f $PROFILE ]] || problem "Missing: $PROFILE"
+	validate_cert_evidence
 	for lang in "${AVAILABLE_LANGS[@]}"; do
-		compile_cv "$lang" /dev/null || {
-			log "Compilation failed: ${lang}"
-			errors=$((errors + 1))
-		}
+		compile_cv "$lang" /dev/null || problem "Compilation failed: $lang"
 	done
 
-	((errors == 0)) && log "Validation passed" && return
-	die "Validation failed with ${errors} error(s)"
+	((errors == 0)) || die "Validation failed with $errors error(s)"
+	log "Validation passed"
 }
 
 watch_cv() {
