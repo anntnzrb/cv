@@ -21,10 +21,11 @@ jobs:
   i3lab-smart-mobility:
     position: "IT Support Specialist"
     description:
-      - "Built the prototype of a campus mobility console with a live map, bus occupancy, alerts and fleet planning."
-      - "Prototyped BiciESPOL, a bike-sharing service with QR codes, stock per station and usage statistics."
+      - "Built a campus mobility console prototype on simulated data: map, bus occupancy, alerts and fleet planning."
+      - "Prototyped the management of BiciESPOL bikes, with QR loans, stock per station and usage statistics."
+      - "Supported the project's equipment, software and networks, and followed up on technical incidents."
       - "Presented each increment to the project sponsor and refined the prototype with their feedback."
-      - "Prepared the technical budget, comparing services, costs and hosting options."
+      - "Advised the student team on services, costs, hosting options and hardware."
   espoltech-fullstack:
     position: "Full Stack Developer"
     description:

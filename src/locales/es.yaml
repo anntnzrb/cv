@@ -21,10 +21,11 @@ jobs:
   i3lab-smart-mobility:
     position: "Especialista en Soporte TI"
     description:
-      - "Construí el prototipo de una consola de movilidad para el campus, con mapa en vivo, ocupación de buses, alertas y planificación de la flota."
-      - "Prototipé BiciESPOL, un servicio de préstamo de bicicletas con códigos QR, stock por estación y estadísticas."
+      - "Construí el prototipo de una consola de movilidad para el campus con datos simulados: mapa, ocupación de buses, alertas y planificación de la flota."
+      - "Prototipé la gestión de las bicicletas de BiciESPOL, con préstamos por QR, stock por estación y estadísticas."
+      - "Di soporte a los equipos, el software y las redes del proyecto, y seguimiento a las incidencias técnicas."
       - "Presenté cada avance al patrocinador del proyecto y ajusté el prototipo según sus comentarios."
-      - "Preparé el presupuesto técnico, comparando servicios, costos y opciones de alojamiento."
+      - "Asesoré al equipo de estudiantes sobre servicios, costos, opciones de alojamiento y hardware."
   espoltech-fullstack:
     position: "Desarrollador Full Stack"
     description:
