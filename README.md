@@ -5,7 +5,7 @@ Multilingual CV/résumé generator built with Typst.
 ## Build
 
 ```bash
-nix run . -- build-all
+nix run . -- build
 ```
 
 PDFs are written to `out/`.

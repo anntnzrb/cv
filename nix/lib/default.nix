@@ -1,45 +1,21 @@
 { flake, ... }:
-let
-  manifest = builtins.fromTOML (builtins.readFile (flake + "/typst.toml"));
-in
 {
-  inherit manifest;
-
-  languages = [
-    "en"
-    "es"
-  ];
-
-  devTools =
-    pkgs: with pkgs; [
-      typst
-      typstyle
-      shfmt
-      yq-go
-      findutils
-    ];
-
-  buildCV =
-    pkgs: lang:
-    pkgs.stdenvNoCC.mkDerivation {
-      pname = "${manifest.package.name}-${lang}";
-      inherit (manifest.package) version;
-      src = flake;
-      nativeBuildInputs = [ (pkgs.typst.withPackages (_: [ ])) ];
-      buildPhase = ''
-        typst compile --root . --pdf-standard ua-1 --input lang=${lang} src/cv.typ cv-${lang}.pdf
-      '';
-      installPhase = ''
-        mkdir -p $out
-        cp cv-${lang}.pdf $out/${manifest.package.name}-${lang}.pdf
-      '';
-    };
+  # Fonts come from Nix alone, so every machine renders the same PDF.
+  typstEnv = pkgs: {
+    TYPST_FONT_PATHS = "${pkgs.source-sans}/share/fonts";
+    TYPST_IGNORE_SYSTEM_FONTS = "true";
+  };
 
   mkCvScript =
     pkgs:
     pkgs.writeShellApplication {
       name = "cv";
-      runtimeInputs = flake.lib.devTools pkgs;
+      runtimeInputs = with pkgs; [
+        typst
+        yq-go
+        findutils
+      ];
+      runtimeEnv = flake.lib.typstEnv pkgs;
       text = builtins.readFile (flake + "/bin/cv");
     };
 }

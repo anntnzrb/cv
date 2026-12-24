@@ -4,11 +4,13 @@ set -euo pipefail
 readonly SRC_DIR="src"
 readonly OUTPUT_DIR="out"
 readonly CV_SRC="${SRC_DIR}/cv.typ"
-readonly LANG_CONFIG="${SRC_DIR}/languages.yaml"
+readonly OUTPUT_NAME="Juan-Antonio-Gonzalez-Orbe-CV"
+readonly DEFAULT_LANG="en"
+readonly TYPST_ARGS=(--root . --pdf-standard ua-1)
 
-mapfile -t AVAILABLE_LANGS < <(yq eval '.languages | keys | .[]' "$LANG_CONFIG")
-DEFAULT_LANG=$(yq eval '.default' "$LANG_CONFIG")
-readonly DEFAULT_LANG
+# Each locale file defines a language.
+mapfile -t AVAILABLE_LANGS < <(find "${SRC_DIR}/locales" -name '*.yaml' -exec basename {} .yaml \; | sort)
+readonly AVAILABLE_LANGS
 
 die() {
 	printf '%s\n' "$*" >&2
@@ -22,64 +24,41 @@ usage() {
 Usage: cv <command> [options]
 
 Commands:
-  build [lang]     Build CV PDF (default: ${DEFAULT_LANG})
-  build-all        Build CV PDFs for all languages
-  check [lang]     Check CV compilation without building
-  check-all        Check CV compilation for all languages
+  build [lang]     Build the PDF for one language, or for all of them
   validate         Validate data consistency across languages
-  watch [lang]     Watch for changes and auto-rebuild
+  watch [lang]     Rebuild on every change (default: ${DEFAULT_LANG})
   help             Show this help message
 
 Available languages: ${AVAILABLE_LANGS[*]}
 EOF
 }
 
-build_cv() {
-	local lang=${1:-$DEFAULT_LANG}
-	local output_file="${OUTPUT_DIR}/jago-cv-${lang}.pdf"
+# Typst only warns when a font is missing, so treat every warning as an error.
+compile_cv() {
+	local lang=$1 output_file=$2 messages
 
-	mkdir -p "$OUTPUT_DIR"
-	log "Building CV (${lang})..."
-	typst compile --root . --pdf-standard ua-1 --input lang="$lang" "$CV_SRC" "$output_file"
+	messages=$(typst compile "${TYPST_ARGS[@]}" --format pdf --input lang="$lang" "$CV_SRC" "$output_file" 2>&1) &&
+		[[ -z "$messages" ]] && return
+	log "$messages"
+	return 1
+}
+
+build_cv() {
+	local lang=$1
+	local output_file="${OUTPUT_DIR}/${OUTPUT_NAME}-${lang}.pdf"
+
+	compile_cv "$lang" "$output_file" || die "Build failed (${lang})"
 	log "Built: ${output_file}"
 }
 
-build_all_cv() {
-	log "Building CVs for all languages..."
-	local pids=() failed=()
+build() {
+	local langs=("$@")
+	((${#langs[@]} > 0)) || langs=("${AVAILABLE_LANGS[@]}")
 
-	for lang in "${AVAILABLE_LANGS[@]}"; do
-		build_cv "$lang" &
-		pids+=($!)
+	mkdir -p "$OUTPUT_DIR"
+	for lang in "${langs[@]}"; do
+		build_cv "$lang"
 	done
-
-	for i in "${!pids[@]}"; do
-		wait "${pids[$i]}" || failed+=("${AVAILABLE_LANGS[$i]}")
-	done
-
-	((${#failed[@]} == 0)) && log "All CVs built successfully" && return
-	die "Build failed for: ${failed[*]}"
-}
-
-check_cv() {
-	local lang=${1:-$DEFAULT_LANG}
-
-	log "Checking CV compilation (${lang})..."
-	typst compile --root . --pdf-standard ua-1 --input lang="$lang" --format pdf "$CV_SRC" /dev/null
-	log "Check passed (${lang})"
-}
-
-check_all_cv() {
-	log "Checking CV compilation for all languages..."
-	local failed=()
-
-	for lang in "${AVAILABLE_LANGS[@]}"; do
-		check_cv "$lang" && continue
-		failed+=("$lang")
-	done
-
-	((${#failed[@]} == 0)) && log "All checks passed" && return
-	die "Check failed for: ${failed[*]}"
 }
 
 validate_cert_evidence() {
@@ -132,20 +111,12 @@ validate_cv() {
 		errors=$((errors + 1))
 	}
 
-	for lang in "${AVAILABLE_LANGS[@]}"; do
-		local locale_file="${SRC_DIR}/locales/${lang}.yaml"
-		[[ -f "$locale_file" ]] || {
-			log "Missing: ${locale_file}"
-			errors=$((errors + 1))
-		}
-	done
-
 	local cert_errors=0
 	validate_cert_evidence || cert_errors=$?
 	errors=$((errors + cert_errors))
 
 	for lang in "${AVAILABLE_LANGS[@]}"; do
-		check_cv "$lang" &>/dev/null || {
+		compile_cv "$lang" /dev/null || {
 			log "Compilation failed: ${lang}"
 			errors=$((errors + 1))
 		}
@@ -157,20 +128,17 @@ validate_cv() {
 
 watch_cv() {
 	local lang=${1:-$DEFAULT_LANG}
-	local output_file="${OUTPUT_DIR}/jago-cv-${lang}.pdf"
+	local output_file="${OUTPUT_DIR}/${OUTPUT_NAME}-${lang}.pdf"
 
 	mkdir -p "$OUTPUT_DIR"
 	log "Watching for changes (${lang})..."
-	typst watch --root . --pdf-standard ua-1 --input lang="$lang" "$CV_SRC" "$output_file"
+	typst watch "${TYPST_ARGS[@]}" --input lang="$lang" "$CV_SRC" "$output_file"
 }
 
 main() {
 	case ${1:-help} in
 	help | --help | -h) usage ;;
-	build) build_cv "${2:-}" ;;
-	build-all) build_all_cv ;;
-	check) check_cv "${2:-}" ;;
-	check-all) check_all_cv ;;
+	build) build "${@:2}" ;;
 	validate) validate_cv ;;
 	watch) watch_cv "${2:-}" ;;
 	*) die "Unknown command: $1. Run 'cv help' for usage." ;;

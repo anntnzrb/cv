@@ -43,7 +43,7 @@
 
 #let setup-styles(body) = {
   set page(paper: "a4", margin: 1.9cm)
-  set text(size: 10.5pt, font: "PT Sans", hyphenate: false)
+  set text(size: 10.5pt, font: "Source Sans 3", hyphenate: false)
   set par(
     leading: space.line,
     spacing: space.group,

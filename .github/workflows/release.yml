@@ -53,15 +53,15 @@ jobs:
     - uses: DeterminateSystems/magic-nix-cache-action@v15
       with:
         use-flakehub: false
-    - run: nix build .#cv-all
+    - run: nix build .#pdfs
     - uses: actions/upload-artifact@v7
       with:
-        name: cv-pdfs-all
+        name: cv-pdfs
         path: result/*.pdf
     - name: Create release
       run: |
         gh release create "v${{ needs.bump.outputs.version }}" result/*.pdf \
-          --title "JAGO - CV v${{ needs.bump.outputs.version }}" \
+          --title "Juan Antonio González Orbe - CV v${{ needs.bump.outputs.version }}" \
           --generate-notes
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -34,8 +34,8 @@ The layout uses a single column because of a local test, not a published rule. W
 After a layout change, compare both modes:
 
 ```bash
-pdftotext out/jago-cv-en.pdf -
-pdftotext -raw out/jago-cv-en.pdf -
+pdftotext out/Juan-Antonio-Gonzalez-Orbe-CV-en.pdf -
+pdftotext -raw out/Juan-Antonio-Gonzalez-Orbe-CV-en.pdf -
 ```
 
 Every build uses `--pdf-standard ua-1`, so Typst tags headings, lists, and reading order, and fails on accessibility errors that it can detect ([Typst documentation][typst-pdf]). Whether an applicant tracking system reads these tags is unknown.
@@ -45,11 +45,14 @@ Every build uses `--pdf-standard ua-1`, so Typst tags headings, lists, and readi
 | Setting | Value | Published range | Source |
 | --- | --- | --- | --- |
 | Margins | 1.9 cm (0.75 in) on all sides | 0.75 to 1 in ideal, never below 0.5 in | [Princeton][princeton] |
-| Body text | 10.5 pt PT Sans | 10 to 11 pt | [Berkeley][berkeley] |
+| Body text | 10.5 pt Source Sans 3 | 10 to 11 pt | [Berkeley][berkeley] |
 | Smallest text | 10 pt | No smaller than 10 pt | [MIT resumes][mit-resumes] |
 
 These are project choices without a published value behind them:
 
+- The font is Source Sans 3. The guides ask for a readable, conservative font of 10 to 12 pt and do not require a specific one. It was compared with PT Sans, IBM Plex Sans, Lato, Alegreya Sans, and Fira Sans on the Spanish CV, and it kept the contact line on one row with few short last lines.
+- Nix supplies the font, and builds ignore system fonts. Releases up to v0.0.16 used a fallback serif font because CI did not have the requested one.
+- PDF names use the full name, `CV`, and the language code, separated by hyphens, without accents or spaces. Recruiters see the file name, so it must identify the person.
 - The page is A4, the common size outside the United States and Canada.
 - Text is left-aligned without hyphenation, so words stay whole when extracted.
 - Vertical space grows in steps: lines, groups, entries, then sections. The values are in `space` in `templates/vantage/main.typ`. Change them there instead of adding local spacing.
