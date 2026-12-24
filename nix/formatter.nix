@@ -9,7 +9,10 @@ pkgs.nixfmt-tree.override {
       };
       shfmt = {
         command = "${pkgs.shfmt}/bin/shfmt";
-        options = [ "-w" ];
+        options = [
+          "-s"
+          "-w"
+        ];
         includes = [
           "*.sh"
           "bin/*"
