@@ -7,6 +7,10 @@ readonly SRC_DIR=src OUTPUT_DIR=out CERT_DIR=certs
 readonly CV_SRC=$SRC_DIR/cv.typ PROFILE=$SRC_DIR/profile.yaml
 readonly OUTPUT_NAME=jago-cv DEFAULT_LANG=en
 readonly TYPST_ARGS=(--root . --pdf-standard ua-1)
+readonly EVIDENCE_QUERY='{
+	let profile = yaml(sys.inputs.profile)
+	(profile.awards + profile.certifications).filter(e => "evidence" in e).map(e => e.evidence)
+}'
 
 AVAILABLE_LANGS=("$SRC_DIR"/locales/*.yaml)
 AVAILABLE_LANGS=("${AVAILABLE_LANGS[@]##*/}")
@@ -81,15 +85,17 @@ problem() {
 
 validate_cert_evidence() {
 	local filename_re='^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?_[a-z0-9-]+_[a-z0-9-]+(_[a-z0-9-]+)?\.(pdf|png|jpe?g)$'
-	local file
-	local -a evidence
+	local file entries
+	local -a evidence=()
 	local -A linked=()
 
-	# shellcheck disable=SC2312
-	mapfile -t evidence < <(yq eval '(.awards + .certifications)[] | select(.evidence) | .evidence' "$PROFILE")
-	wait "$!" || problem "Cannot read certificate evidence from $PROFILE"
+	if entries=${ typst eval --root . --format yaml --input profile="/$PROFILE" "$EVIDENCE_QUERY";}; then
+		mapfile -t evidence <<<"$entries"
+	else
+		problem "Cannot read certificate evidence from $PROFILE"
+	fi
 
-	for file in "${evidence[@]}"; do
+	for file in "${evidence[@]#- }"; do
 		[[ $file == "$CERT_DIR"/+([^/]) ]] || {
 			problem "Certificate evidence outside $CERT_DIR/: $file"
 			continue
