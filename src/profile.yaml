@@ -116,6 +116,14 @@ languages:
   - id: "german"
     level: "Intermediate-B2"
 
+awards:
+  - id: "innovaccion-2025"
+    name: "Ganador de InnovAcción, sexta edición, con el equipo ESPOL Active Community"
+    issuer: "I3LAB ESPOL"
+    date: "2025/12"
+    credential_id: "d7c28b31-8b8a-4446-b2ae-782fc4a0156d"
+    evidence: "certs/2025-12-17_espol_innovaccion-ganador.png"
+
 # Entries with `hidden: true` stay on record but are not printed in the CV
 certifications:
   - id: "github-career-essentials"

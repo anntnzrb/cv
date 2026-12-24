@@ -1,6 +1,7 @@
 en:
   experience: "Experience"
   education: "Education"
+  awards: "Awards"
   certifications: "Certifications & Diplomas"
   skills: "Skills"
   skill_groups:
@@ -27,6 +28,7 @@ en:
 es:
   experience: "Experiencia"
   education: "Educación"
+  awards: "Premios"
   certifications: "Certificaciones y Diplomas"
   skills: "Habilidades"
   skill_groups:

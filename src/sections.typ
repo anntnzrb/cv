@@ -111,6 +111,11 @@
   - *#cert.name* --- _#cert.issuer#if detail != "" { " " + detail }_
 ]
 
+#let build-awards(awards, strings) = unbroken-section[
+  == #strings.awards
+  #awards.map(award => render-cert-entry(award, strings)).join()
+]
+
 #let build-certifications(certifications, strings) = {
   if certifications.len() == 0 { return }
 

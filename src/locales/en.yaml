@@ -37,7 +37,6 @@ jobs:
   i3lab-espol-active-community:
     position: "IT Support Specialist"
     description:
-      - "Won the sixth edition of InnovAcción, ESPOL's innovation program, as a member of the project team."
       - "Configured equipment and the development and testing environments for web and mobile platforms."
       - "Wrote technical documentation and supported testing before application updates."
       
@@ -74,6 +73,9 @@ languages:
   spanish: "Spanish (Native)"
   english: "English (Advanced-C1)"
   german: "German (Intermediate-B2)"
+awards:
+  innovaccion-2025:
+    name: "Winner of InnovAcción, sixth edition, with the ESPOL Active Community team"
 certifications:
   espol-power-bi:
     name: "Business Intelligence with Power BI (Basic and Intermediate)"

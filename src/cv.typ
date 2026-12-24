@@ -1,8 +1,8 @@
 #import "/templates/vantage/main.typ": setup-styles, vantage
 #import "data.typ": load-config
 #import "sections.typ": (
-  build-certifications, build-education, build-experience, build-languages,
-  build-skills,
+  build-awards, build-certifications, build-education, build-experience,
+  build-languages, build-skills,
 )
 
 #let lang = sys.inputs.at("lang", default: "en")
@@ -21,6 +21,7 @@
     #build-experience(config.jobs, strings)
     #build-skills(config.skills, strings)
     #build-education(config.education, strings, config.locale)
+    #build-awards(config.awards, strings)
     #build-languages(config.languages, strings)
     #build-certifications(config.certifications, strings)
   ],

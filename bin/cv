@@ -80,7 +80,7 @@ validate_cert_evidence() {
 			log "Missing certificate evidence: ${evidence}"
 			errors=$((errors + 1))
 		}
-	done < <(yq eval '.certifications[] | select(.evidence != null) | .evidence' "${SRC_DIR}/profile.yaml")
+	done < <(yq eval '(.awards + .certifications)[] | select(.evidence != null) | .evidence' "${SRC_DIR}/profile.yaml")
 
 	if [[ -d "$cert_dir" ]]; then
 		while IFS= read -r file; do

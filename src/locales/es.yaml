@@ -37,7 +37,6 @@ jobs:
   i3lab-espol-active-community:
     position: "Especialista en Soporte TI"
     description:
-      - "Gané con el equipo del proyecto la sexta edición de InnovAcción, programa de innovación de ESPOL."
       - "Configuré los equipos y los entornos de desarrollo y prueba para plataformas web y móvil."
       - "Elaboré documentación técnica y di soporte en las pruebas previas a cada actualización."
       
@@ -74,6 +73,7 @@ languages:
   spanish: "Español (Nativo)"
   english: "Inglés (Avanzado-C1)"
   german: "Alemán (Intermedio-B2)"
+awards: {}
 certifications:
   techstars-mentor:
     name: "Mentor, Techstars Startup Weekend Guayaquil"
