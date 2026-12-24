@@ -14,20 +14,32 @@ jobs:
   check:
     uses: ./.github/workflows/check.yml
 
-  bump:
+  release:
     needs: check
     runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.semver.outputs.version }}
-      version_changed: ${{ steps.semver.outputs.changed }}
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
-        token: ${{ secrets.GITHUB_TOKEN }}
+    - uses: DeterminateSystems/determinate-nix-action@v3.25.0
+    - uses: DeterminateSystems/magic-nix-cache-action@v15
+      with:
+        use-flakehub: false
+    - run: nix build .#pdfs
+
+    - name: Compare the PDFs with the latest release
+      id: pdfs
+      run: |
+        gh release download --pattern '*.pdf' --dir published
+        changed=true
+        diff -r published result/ && changed=false
+        echo "changed=$changed" | tee -a "$GITHUB_OUTPUT"
 
     - name: Get semantic version
       id: semver
+      if: steps.pdfs.outputs.changed == 'true'
       uses: PaulHatch/semantic-version@v6.0.7
       with:
         tag_prefix: v
@@ -37,34 +49,22 @@ jobs:
 
     - name: Update typst.toml version
       if: steps.semver.outputs.changed == 'true'
+      env:
+        VERSION: ${{ steps.semver.outputs.version }}
       run: |
-        NEW_VERSION="${{ steps.semver.outputs.version }}"
-        sed -i "s/^version = .*/version = \"$NEW_VERSION\"/" typst.toml
+        sed -i "s/^version = .*/version = \"$VERSION\"/" typst.toml
         git config user.email "action@github.com"
         git config user.name "GitHub Action"
-        git add typst.toml
-        git commit -m "chore: bump version to $NEW_VERSION [skip ci]"
-        git tag "v$NEW_VERSION"
+        git commit -m "chore: bump version to $VERSION [skip ci]" typst.toml
+        git tag "v$VERSION"
         git push
         git push --tags
 
-  publish:
-    needs: bump
-    if: needs.bump.outputs.version_changed == 'true'
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v7
-      with:
-        ref: v${{ needs.bump.outputs.version }}
-    - uses: DeterminateSystems/determinate-nix-action@v3.25.0
-    - uses: DeterminateSystems/magic-nix-cache-action@v15
-      with:
-        use-flakehub: false
-    - run: nix build .#pdfs
     - name: Create release
-      run: |
-        gh release create "v${{ needs.bump.outputs.version }}" result/*.pdf \
-          --title "jago-cv v${{ needs.bump.outputs.version }}" \
-          --generate-notes
+      if: steps.pdfs.outputs.changed == 'true'
       env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        VERSION: ${{ steps.semver.outputs.version }}
+      run: |
+        gh release create "v$VERSION" result/*.pdf \
+          --title "jago-cv v$VERSION" \
+          --generate-notes
