@@ -43,17 +43,17 @@ education:
   espol-cs:
     degree: "Bachelor of Science"
     major: "Computer Science"
-    track: "ABET-Accredited | EUR-ACE Certified"
+    track: "Internationally accredited program: ABET and EUR-ACE"
     
   humboldt-school:
-    degree: "Bachiller in Ciencias"
-    major: ""
+    degree: "High School Diploma"
+    major: "Sciences"
     track: "German International Baccalaureate Program"
 
   espol-fullstack-bootcamp:
-    degree: "Bootcamp"
-    major: "Full Stack Developer"
-    track: "280 hours"
+    degree: "Full Stack Developer Professional Certification"
+    major: ""
+    track: "280 hours of approved coursework, plus completed projects"
 
 languages:
   spanish: "Spanish (Native)"
