@@ -14,7 +14,4 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: DeterminateSystems/determinate-nix-action@v3.25.0
-    - uses: DeterminateSystems/magic-nix-cache-action@v15
-      with:
-        use-flakehub: false
     - run: nix flake check
