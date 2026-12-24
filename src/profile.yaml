@@ -24,6 +24,16 @@ jobs:
     to: "present"
     tags: ["Odoo", "Python", "FastAPI", ".NET"]
     location: "Guayaquil, Ecuador"
+  - id: "i3lab-smart-mobility"
+    company:
+      name: "Escuela Superior Politécnica del Litoral (ESPOL)"
+      link: "https://www.espol.edu.ec"
+    product:
+      name: "Movilización Inteligente, InnovAcción"
+    from: "2026-09"
+    to: "present"
+    tags: ["Prototyping", "Technical Support", "Documentation"]
+    location: "Guayaquil, Ecuador"
   - id: "espoltech-fullstack"
     company:
       name: ESPOLTECH EP

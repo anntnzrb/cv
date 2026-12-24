@@ -13,13 +13,26 @@ jobs:
     description:
       - "Develop and maintain the institution's Odoo ERP, focused on the CRM used across continuing education, graduate programs and corporate sales."
       - "Integrated the ERP with Meta, WhatsApp, web forms and invoicing, using Python, FastAPI and .NET."
-      - "Migrated custom modules from Odoo 17 to 19, validated with automated tests."
+      - "Built a public portal where client companies enroll their employees in courses, with national ID validation."
+      - "Built the link between online course sales and the CRM, which matches payments to leads, avoids duplicates and assigns sales advisors."
+      - "Created installment tracking that requires payment receipts, blocks enrollment until payment is complete and separates collected from expected revenue."
+      - "Built management dashboards for sales and funnel, with advisor and cohort goals that replaced spreadsheets."
+      - "Migrated custom modules from Odoo 17 to 19, and optimized WhatsApp channel loading with batching."
+  i3lab-smart-mobility:
+    position: "Technical Specialist"
+    description:
+      - "Built the prototype of a campus mobility console with a live map, bus occupancy, alerts and fleet planning."
+      - "Prototyped BiciESPOL, a bike-sharing service with QR codes, stock per station and usage statistics."
+      - "Presented each increment to the project sponsor and refined the prototype with their feedback."
+      - "Prepared the technical budget, comparing services, costs and hosting options."
   espoltech-fullstack:
     position: "Full Stack Developer"
     description:
       - "Developed, as main author, the backend of the platform that manages ESPOL's partnerships with companies, in C#, ASP.NET Core and IBM DB2."
-      - "Created the frontend in Next.js, React and TypeScript, and worked with a team on dashboards that compare companies."
+      - "Created the Next.js, React and TypeScript frontend, and co-developed dashboards that compare companies."
       - "Integrated ESPOL's academic data and Microsoft Entra ID sign-in."
+      - "Replaced free-text fields with searchable catalogs, and automated the detection of existing agreements."
+      - "Co-developed the bulk import of activities from Excel and CSV, with validation and error reports."
   i3lab-espol-active-community:
     position: "IT Support Specialist"
     description:

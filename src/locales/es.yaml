@@ -13,13 +13,26 @@ jobs:
     description:
       - "Desarrollo y mantengo el ERP Odoo de la institución, con foco en el CRM de Educación Continua, Posgrados y ventas corporativas."
       - "Integré el ERP con Meta, WhatsApp, formularios web y facturación, usando Python, FastAPI y .NET."
-      - "Migré los módulos propios de Odoo 17 a 19, validados con pruebas automatizadas."
+      - "Construí un portal donde las empresas inscriben a sus empleados en cursos, con validación de cédulas."
+      - "Construí la conexión entre las ventas de cursos en línea y el CRM, que asocia pagos con leads, evita duplicados y asigna asesores."
+      - "Creé el control de pagos en cuotas, que exige comprobantes, bloquea la matrícula hasta completar el pago y separa lo cobrado de lo esperado."
+      - "Construí dashboards de ventas y embudo para la gerencia, con metas por asesor y cohorte que reemplazaron hojas de cálculo."
+      - "Migré los módulos propios de Odoo 17 a 19 y optimicé la carga de canales de WhatsApp mediante procesamiento por lotes."
+  i3lab-smart-mobility:
+    position: "Especialista Técnico"
+    description:
+      - "Construí el prototipo de una consola de movilidad para el campus, con mapa en vivo, ocupación de buses, alertas y planificación de la flota."
+      - "Prototipé BiciESPOL, un servicio de préstamo de bicicletas con códigos QR, stock por estación y estadísticas."
+      - "Presenté cada avance al patrocinador del proyecto y ajusté el prototipo según sus comentarios."
+      - "Preparé el presupuesto técnico, comparando servicios, costos y opciones de alojamiento."
   espoltech-fullstack:
     position: "Desarrollador Full Stack"
     description:
       - "Desarrollé, como autor principal, el backend de la plataforma que gestiona las alianzas de ESPOL con empresas, en C#, ASP.NET Core e IBM DB2."
       - "Creé el frontend en Next.js, React y TypeScript, y desarrollé en equipo dashboards que comparan empresas."
       - "Integré los datos académicos de ESPOL y el inicio de sesión con Microsoft Entra ID."
+      - "Reemplacé texto libre por catálogos con búsqueda y automaticé la detección de convenios vigentes."
+      - "Desarrollé en equipo la carga masiva de actividades desde Excel y CSV, con validación y reportes de errores."
   i3lab-espol-active-community:
     position: "Especialista en Soporte TI"
     description:
