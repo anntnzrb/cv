@@ -5,37 +5,38 @@ contacts:
 
 position: "Software Developer"
 
-tagline: "Computer Science graduate passionate about diverse programming languages and agentic AI tools. I enjoy free and open source software and contributing to it, with hands-on experience in software development. I seek to apply my knowledge where I can contribute to meaningful projects, continue exploring new technologies, and collaborate on open source initiatives."
+tagline: "Computer Science graduate who builds and integrates business systems: Odoo ERP and CRM, APIs and web applications with Python, C#/.NET and React. Contributes to open source."
 
 jobs:
+  espoltech-odoo:
+    position: "Odoo Developer"
+    description:
+      - "Develop and maintain the institution's Odoo ERP, focused on the CRM used across continuing education, graduate programs and corporate sales."
+      - "Integrated the ERP with Meta, WhatsApp, web forms and invoicing, using Python, FastAPI and .NET."
+      - "Migrated custom modules from Odoo 17 to 19, validated with automated tests."
   espoltech-fullstack:
     position: "Full Stack Developer"
     description:
-      - "Build a .NET microservice from scratch with IBM DB2 database."
-      - "Develop the frontend using React and Next.js."
-      - "Adapt existing systems to provide data integration for the microservice."
-
+      - "Developed, as main author, the backend of the platform that manages ESPOL's partnerships with companies, in C#, ASP.NET Core and IBM DB2."
+      - "Created the frontend in Next.js, React and TypeScript, and worked with a team on dashboards that compare companies."
+      - "Integrated ESPOL's academic data and Microsoft Entra ID sign-in."
   i3lab-espol-active-community:
     position: "IT Support Specialist"
     description:
-      - "Configure systems, peripherals and support equipment for the ESPOL Active Community project, ensuring operational development and testing environments."
-      - "Install and update software, drivers and system utilities for web and mobile platforms."
-      - "Develop technical reports, user manuals and support documentation."
-      - "Maintain source code version control and provide testing support before application updates."
+      - "Configured equipment and the development and testing environments for web and mobile platforms."
+      - "Wrote technical documentation and supported testing before application updates."
       
   espol-digital-transformation:
     position: "Digital Transformation Collaborator"
     description:
-      - "Implement and administer Google Classroom and other Google tools, facilitating access to online classes and collaborative work for a low-resource school."
-      - "Manage access to technological platforms, ensuring teachers and students can effectively use available tools."
-      - "Create and produce tutorial videos for YouTube on account creation, use of Google Sheets, Docs, Slides and other tools, improving the educational community's technological training."
+      - "Implemented Google Classroom and other Google tools at a low-resource school, and managed access."
+      - "Produced YouTube tutorials to train teachers and students."
       
   espol-web-developer:
     position: "Web Developer"
     description:
-      - "Initiate Drupal CRM implementation for SILAB's new web page (ESPOL Laboratory)."
-      - "Collaborate with designers to optimize user experience (UX) and user interface (UI), improving navigation for end users and administrators."
-      - "Develop and integrate new functionalities that increase the usability of the website."
+      - "Started the Drupal implementation of the new website for SILAB, an ESPOL laboratory."
+      - "Developed new features and improved navigation together with UX/UI designers."
 
 education:
   preposition: "in"
@@ -52,7 +53,7 @@ education:
   espol-fullstack-bootcamp:
     degree: "Bootcamp"
     major: "Full Stack Developer"
-    track: "Full Stack Web Development"
+    track: "280 hours"
 
 languages:
   spanish: "Spanish (Native)"

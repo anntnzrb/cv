@@ -5,37 +5,38 @@ contacts:
 
 position: "Desarrollador de Software"
 
-tagline: "Ingeniero en Ciencias de la Computación con experiencia en diversos lenguajes de programación y herramientas agénticas de IA. Disfruto del software libre y contribuir a la comunidad, con experiencia práctica en desarrollo de software. Busco aplicar mi conocimiento donde pueda contribuir a proyectos significativos, continuar explorando nuevas tecnologías y colaborar en iniciativas de código abierto."
+tagline: "Ingeniero en Ciencias de la Computación que desarrolla e integra sistemas de negocio: ERP y CRM en Odoo, APIs y aplicaciones web con Python, C#/.NET y React. Contribuye al software libre."
 
 jobs:
+  espoltech-odoo:
+    position: "Desarrollador Odoo"
+    description:
+      - "Desarrollo y mantengo el ERP Odoo de la institución, con foco en el CRM de Educación Continua, Posgrados y ventas corporativas."
+      - "Integré el ERP con Meta, WhatsApp, formularios web y facturación, usando Python, FastAPI y .NET."
+      - "Migré los módulos propios de Odoo 17 a 19, validados con pruebas automatizadas."
   espoltech-fullstack:
     position: "Desarrollador Full Stack"
     description:
-      - "Construir un microservicio desde cero en .NET con base de datos IBM DB2."
-      - "Desarrollar el frontend utilizando React y Next.js."
-      - "Adaptar sistemas existentes para proporcionar integración de datos para el microservicio."
-
+      - "Desarrollé, como autor principal, el backend de la plataforma que gestiona las alianzas de ESPOL con empresas, en C#, ASP.NET Core e IBM DB2."
+      - "Creé el frontend en Next.js, React y TypeScript, y desarrollé en equipo dashboards que comparan empresas."
+      - "Integré los datos académicos de ESPOL y el inicio de sesión con Microsoft Entra ID."
   i3lab-espol-active-community:
     position: "Especialista en Soporte TI"
     description:
-      - "Configurar sistemas, periféricos y equipos de apoyo para el proyecto ESPOL Active Community, asegurando la operatividad de los entornos de desarrollo y prueba."
-      - "Instalar y actualizar software, controladores y utilitarios para plataformas web y móvil."
-      - "Elaborar informes técnicos, manuales de usuario y documentación de soporte."
-      - "Mantener el control de versiones del código fuente y brindar soporte en pruebas antes de las actualizaciones."
+      - "Configuré los equipos y los entornos de desarrollo y prueba para plataformas web y móvil."
+      - "Elaboré documentación técnica y di soporte en las pruebas previas a cada actualización."
       
   espol-digital-transformation:
     position: "Colaborador de Transformación Digital"
     description:
-      - "Implementar y administrar Google Classroom y otras herramientas de Google, facilitando el acceso a clases en línea y trabajo colaborativo para una escuela de bajos recursos."
-      - "Gestionar el acceso a plataformas tecnológicas, asegurando que profesores y estudiantes puedan usar efectivamente las herramientas disponibles."
-      - "Crear y producir videos tutoriales para YouTube sobre creación de cuentas, uso de Google Sheets, Docs, Slides y otras herramientas, mejorando la capacitación tecnológica de la comunidad educativa."
+      - "Implementé Google Classroom y otras herramientas de Google en una escuela de bajos recursos, y gestioné los accesos."
+      - "Produje tutoriales en YouTube para capacitar a profesores y estudiantes."
       
   espol-web-developer:
     position: "Desarrollador Web"
     description:
-      - "Iniciar la implementación de CRM Drupal para la nueva página web de SILAB (Laboratorio ESPOL)."
-      - "Colaborar con diseñadores para optimizar la experiencia del usuario (UX) y la interfaz de usuario (UI), mejorando la navegación para usuarios finales y administradores."
-      - "Desarrollar e integrar nuevas funcionalidades que aumenten la usabilidad del sitio web."
+      - "Inicié la implementación en Drupal del nuevo sitio web de SILAB, un laboratorio de ESPOL."
+      - "Desarrollé nuevas funcionalidades y mejoré la navegación junto a diseñadores UX/UI."
 
 education:
   preposition: "en"
@@ -52,10 +53,9 @@ education:
   espol-fullstack-bootcamp:
     degree: "Bootcamp"
     major: "Full Stack Developer"
-    track: "Desarrollo Web Full Stack"
+    track: "280 horas"
 
 languages:
   spanish: "Español (Nativo)"
   english: "Inglés (Avanzado-C1)"
   german: "Alemán (Intermedio-B2)"
-
