@@ -4,7 +4,7 @@ set -euo pipefail
 readonly SRC_DIR="src"
 readonly OUTPUT_DIR="out"
 readonly CV_SRC="${SRC_DIR}/cv.typ"
-readonly OUTPUT_NAME="Juan-Antonio-Gonzalez-Orbe-CV"
+readonly OUTPUT_NAME="jago-cv"
 readonly DEFAULT_LANG="en"
 readonly TYPST_ARGS=(--root . --pdf-standard ua-1)
 
