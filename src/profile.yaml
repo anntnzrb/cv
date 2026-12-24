@@ -395,16 +395,3 @@ certifications:
     hours: 32
     credential_id: "C2026-06703-7354"
     evidence: "certs/2026-10-15_espol_power-bi-basico-intermedio.pdf"
-
-references:
-  - id: "veronica-duarte"
-    name: "Verónica Duarte"
-    email: "vealduart@espol.edu.ec"
-    title: "Professor and Data Scientist - FIEC, ESPOL"
-    description: "PhD in ICT, Expert in software development and data analysis"
-    
-  - id: "enrique-pelaez"
-    name: "Enrique Peláez"
-    email: "epelaez@espol.edu.ec"
-    title: "Professor and IT Specialist - FIEC, ESPOL"
-    description: "PhD in Electrical & Computing Engineering, AI expert"
