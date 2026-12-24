@@ -8,6 +8,7 @@ The practices this CV follows, and the sources behind them. Sources were read on
 | --- | --- | --- |
 | Keep the resume to one or two pages. A separate MIT page prefers one page unless experience is extensive. | Career office advice | [MIT CAPD][mit], [MIT resumes][mit-resumes] |
 | Start bullets with an action verb, and omit the first person where the language allows it. | Career office advice | [MIT CAPD][mit] |
+| Do not use first-person pronouns (I, me, my). | Career office advice | [MIT resumes][mit-resumes], [Purdue CCO][purdue] |
 | Omit references. Provide them when requested. | Career office advice | [MIT CAPD][mit] |
 | Mention AI tools only with a specific use and result. A bare list can read as keyword stuffing. | Career article republished by Harvard | [Harvard FAS][harvard] |
 | Keep claims concrete and verifiable. AI-polished resumes were the top source of recruiter stress (33%). | Vendor survey, United States | [Employ][employ] |
@@ -16,6 +17,7 @@ The practices this CV follows, and the sources behind them. Sources were read on
 
 Project decisions:
 
+- Write the summary and the bullets in the implied first person: "Built" in English, and "Desarrollo" or "Integré" in Spanish. Do not use the third person.
 - Use the past tense for finished work and the present tense for ongoing work.
 - Print only the most relevant certifications. Prefer substantial courses that support the experience, and leave out courses of a few hours. Do not repeat a program already listed under Education. Keep every certificate in `src/profile.yaml`, and set `hidden: true` on those that should not print.
 - Do not publish contact details of other people.
@@ -69,6 +71,7 @@ These are project choices without a published value behind them:
 [mit-resumes]: https://capd.mit.edu/resources/resumes
 [princeton]: https://careerdevelopment.princeton.edu/resume-guide/basic-principles-resume-writing
 [berkeley]: https://career.berkeley.edu/prepare-for-success/resumes
+[purdue]: https://www.cco.purdue.edu/Students/ResumesAndCVs
 [harvard]: https://careerservices.fas.harvard.edu/blog/2026/12/01/including-ai-fluency-on-your-resume
 [employ]: https://www.prnewswire.com/news-releases/ai-polished-resumes-are-top-stressor-for-recruiters-employ-report-finds-302908070.html
 [linkedin]: https://www.linkedin.com/help/recruiter/answer/a7109476/
