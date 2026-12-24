@@ -1,6 +1,6 @@
 # Change the account
 
-Saving a form has not been verified end to end. Treat the first save on each form type as a test: change one entry, verify it, and report before continuing.
+Certification forms are verified for editing a field, attaching a document, and adding an entry. For every other form type, treat the first save as a test: change one entry, verify it, and report before continuing.
 
 ## Get approval
 
@@ -25,9 +25,20 @@ Run `privacy` before the first save of a session. On `sharing_not_off`, stop and
 5. Company, school, skill, and location fields can offer suggestions. Choose the approved match. If none matches exactly, ask the user.
 6. Take a fresh snapshot. Compare every field with the approved values, and confirm that the other fields still match the first read.
 7. Click `Save` once.
-8. Decline any prompt to share, post, or announce the change.
+8. Decline any prompt to share, post, or announce the change. Adding a certification opens one after the save, at `/edit/forms/next-action/shareable-trigger-new-certification/`, with `Post now`, `Next`, and `Skip`. The entry is already saved, so close the browser or choose `Skip`.
+
+If `click` reports that `Save` is covered, focus that exact button and press Enter.
 
 A new entry uses the section's `Add` control instead of `form`. The same checks apply.
+
+## Attach a document
+
+1. Choose `Add media`, wait until the `Add a document` menu item exists, then click it with a real mouse event. Pressing Enter on it does not always work.
+2. The page creates its file input only at that click. Over CDP, enable `Page.setInterceptFileChooserDialog` first, then pass the file to the node from `Page.fileChooserOpened` with `DOM.setFileInputFiles`.
+3. Fill `Title*` and click `Save` in the `Add media` dialog. This returns to the entry form without saving the entry.
+4. Confirm that the title is listed under `Media`, then save the entry.
+
+On macOS, a headless Chrome that lacks permission to run in the background is closed about 30 seconds after launch, with exit code 0 and no crash report. Wait on page conditions instead of fixed delays, and do not click `Save` after 23 seconds. If the browser closes before that click, read the section and start again. Do not change the system permission without the user's approval.
 
 ## Verify
 
