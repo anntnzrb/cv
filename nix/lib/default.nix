@@ -1,6 +1,5 @@
 { flake, ... }:
 {
-  # Fonts come from Nix alone, so every machine renders the same PDF.
   typstEnv = pkgs: {
     TYPST_FONT_PATHS = "${pkgs.source-sans}/share/fonts";
     TYPST_IGNORE_SYSTEM_FONTS = "true";
