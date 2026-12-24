@@ -33,6 +33,20 @@ usage() {
 	EOF
 }
 
+expect_args() {
+	local -i max=$1
+	shift
+	(($# <= max)) || die "Unexpected argument: ${*:max+1:1}. Run 'cv help' for usage."
+}
+
+expect_lang() {
+	local lang
+	for lang in "${AVAILABLE_LANGS[@]}"; do
+		[[ $lang == "$1" ]] && return
+	done
+	die "Unsupported language: $1. Available: ${AVAILABLE_LANGS[*]}"
+}
+
 # Typst only warns when a font is missing, so treat every warning as an error.
 compile_cv() {
 	local lang=$1 output_file=$2 messages
@@ -45,7 +59,12 @@ compile_cv() {
 
 build() {
 	local lang output_file
-	(($#)) || set -- "${AVAILABLE_LANGS[@]}"
+	expect_args 1 "$@"
+	if (($#)); then
+		expect_lang "$1"
+	else
+		set -- "${AVAILABLE_LANGS[@]}"
+	fi
 
 	mkdir -p "$OUTPUT_DIR"
 	for lang; do
@@ -92,6 +111,7 @@ validate_cert_evidence() {
 validate() {
 	local lang
 	local -i errors=0
+	expect_args 0 "$@"
 
 	log "Validating data consistency..."
 	[[ -f $PROFILE ]] || problem "Missing: $PROFILE"
@@ -105,15 +125,30 @@ validate() {
 }
 
 watch() {
-	local lang=${1:-$DEFAULT_LANG}
+	local lang=${1-$DEFAULT_LANG}
+	expect_args 1 "$@"
+	expect_lang "$lang"
 
 	mkdir -p "$OUTPUT_DIR"
 	log "Watching for changes ($lang)..."
 	exec typst watch "${TYPST_ARGS[@]}" --input lang="$lang" "$CV_SRC" "$OUTPUT_DIR/$OUTPUT_NAME-$lang.pdf"
 }
 
-case ${1:-help} in
-help | --help | -h) usage ;;
-build | validate | watch) "$@" ;;
-*) die "Unknown command: $1. Run 'cv help' for usage." ;;
-esac
+main() {
+	local command=${1-help}
+	(($# == 0)) || shift
+
+	case $command in
+	help | --help | -h)
+		expect_args 0 "$@"
+		usage
+		;;
+	build | validate | watch)
+		((${#AVAILABLE_LANGS[@]})) || die "No locale files in $SRC_DIR/locales. Run cv from the repository root."
+		"$command" "$@"
+		;;
+	*) die "Unknown command: $command. Run 'cv help' for usage." ;;
+	esac
+}
+
+main "$@"
