@@ -19,11 +19,19 @@
   #job.location#if job.at("hybrid", default: false) [ (#strings.hybrid)]
 ]
 
+// Draws the line only when the next job starts on the same page. The block keeps
+// its size either way, so the layout stays stable.
 #let content-separator() = block(
   above: space.group,
   below: space.group,
   width: 100%,
-  align(center, line(length: 3cm, stroke: 0.5pt + gray)),
+  height: 0.5pt,
+  context {
+    let next = query(selector(<job>).after(here())).first()
+    if next.location().page() == here().page() {
+      align(center, line(length: 3cm, stroke: 0.5pt + gray))
+    }
+  },
 )
 
 // A section that never splits across pages. The outer block sets the space above,
@@ -45,7 +53,8 @@
 #let build-job-entry(job, strings) = {
   let job-end = if job.to == "present" { strings.present } else { job.to }
   entry(
-    [=== #job.position],
+    [#metadata(none)<job>
+      === #job.position],
     employer-line(job),
     term([#job.from --- #job-end], job-location(job, strings)),
     v(2pt) + list(..job.description),
