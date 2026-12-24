@@ -73,6 +73,7 @@ The project uses a hybrid approach separating factual data from localized conten
 All factual entities (jobs, education, certifications) use unique IDs for cross-language consistency:
 - Jobs: `jobs.{id}` maps base facts to `locales.jobs.{id}` translations
 - Education: `education.{id}` maps to `locales.education.{id}`
+- Certifications: `certifications.{id}` keeps the official name; `locales.certifications.{id}.name` optionally overrides the printed name
 - Languages/Skill groups: Similar ID-based mapping pattern
 
 ## Resume Guidelines

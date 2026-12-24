@@ -59,3 +59,16 @@ languages:
   spanish: "Spanish (Native)"
   english: "English (Advanced-C1)"
   german: "German (Intermediate-B2)"
+certifications:
+  espol-power-bi:
+    name: "Business Intelligence with Power BI (Basic and Intermediate)"
+  techstars-mentor:
+    name: "Mentor, Techstars Startup Weekend Guayaquil"
+  dotnet-intro:
+    name: "Introduction to .NET with C#"
+  java-sql:
+    name: "Java SE: SQL and Databases"
+  rust-backend:
+    name: "Backend with Rust: Databases, Controllers and Templates"
+  r-research:
+    name: "R for Research"
