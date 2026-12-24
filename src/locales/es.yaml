@@ -19,7 +19,7 @@ jobs:
       - "Construí dashboards de ventas y embudo para la gerencia, con metas por asesor y cohorte que reemplazaron hojas de cálculo."
       - "Migré los módulos propios de Odoo 17 a 19 y optimicé la carga de canales de WhatsApp mediante procesamiento por lotes."
   i3lab-smart-mobility:
-    position: "Especialista Técnico"
+    position: "Especialista en Soporte TI"
     description:
       - "Construí el prototipo de una consola de movilidad para el campus, con mapa en vivo, ocupación de buses, alertas y planificación de la flota."
       - "Prototipé BiciESPOL, un servicio de préstamo de bicicletas con códigos QR, stock por estación y estadísticas."

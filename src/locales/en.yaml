@@ -19,7 +19,7 @@ jobs:
       - "Built management dashboards for sales and funnel, with advisor and cohort goals that replaced spreadsheets."
       - "Migrated custom modules from Odoo 17 to 19, and optimized WhatsApp channel loading with batching."
   i3lab-smart-mobility:
-    position: "Technical Specialist"
+    position: "IT Support Specialist"
     description:
       - "Built the prototype of a campus mobility console with a live map, bus occupancy, alerts and fleet planning."
       - "Prototyped BiciESPOL, a bike-sharing service with QR codes, stock per station and usage statistics."
