@@ -37,6 +37,7 @@ jobs:
   i3lab-espol-active-community:
     position: "IT Support Specialist"
     description:
+      - "Won the sixth edition of InnovAcción, ESPOL's innovation program, as a member of the project team."
       - "Configured equipment and the development and testing environments for web and mobile platforms."
       - "Wrote technical documentation and supported testing before application updates."
       
