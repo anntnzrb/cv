@@ -5,7 +5,6 @@
 )
 
 #let icon(name, shift: theme.icon-shift.default) = {
-  // Icons are decorative, so assistive technology and text extraction skip them.
   pdf.artifact(box(baseline: shift, height: 10pt, image(
     "/assets/icons/" + name + ".svg",
   )))
@@ -38,7 +37,6 @@
   #link(dest, content)
 ]
 
-// Vertical rhythm, from tightest to loosest: lines < bullets < entries < sections.
 #let space = (line: 0.6em, group: 0.75em, entry: 1.25em, section: 1.7em)
 
 #let setup-styles(body) = {

@@ -19,8 +19,7 @@
   #job.location#if job.at("hybrid", default: false) [ (#strings.hybrid)]
 ]
 
-// Draws the line only when the jobs around it are on the same page. The block keeps
-// its size either way, so the layout stays stable.
+// The block keeps its size without the line, so the layout stays stable.
 #let content-separator() = block(
   above: space.group,
   below: space.group,
@@ -35,15 +34,13 @@
   },
 )
 
-// A section that never splits across pages. The outer block sets the space above,
-// because Typst drops the heading's own space at the start of a container.
+// Typst drops the heading's own space at the start of a container.
 #let unbroken-section(body) = block(
   breakable: false,
   above: space.section,
   body,
 )
 
-// Keeps an entry on one page and its lines evenly spaced.
 #let entry(..lines) = block(
   breakable: false,
   above: space.group,
