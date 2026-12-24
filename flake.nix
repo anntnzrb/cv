@@ -1,5 +1,5 @@
 {
-  description = "Multilingual CV/resume generator";
+  description = "Bilingual CV built with Typst";
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
