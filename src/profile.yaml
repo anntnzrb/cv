@@ -117,12 +117,15 @@ certifications:
     issuer: "LinkedIn Learning"
     date: "2024/06"
     hours: 4
+    evidence: "certs/2024-06-15_linkedin-learning_github-career-essentials.pdf"
 
   - id: "docker-foundations"
     name: "Docker Foundations Professional Certificate"
     issuer: "Docker"
     date: "2024/06"
     hours: 3
+    evidence: "certs/2024-06-16_docker_docker-foundations.pdf"
+
   - id: "github-actions"
     name: "Practical GitHub Actions"
     issuer: "LinkedIn Learning"
@@ -158,6 +161,14 @@ certifications:
     evidence: "certs/2024-06-15_linkedin-learning_github-code-search.pdf"
     hidden: true
 
+  - id: "ubuntu-basics"
+    name: "Ubuntu Linux: Operating System Basics"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "347a8ef9af45e3212975bc1ddcee0b83fea24b17bb7adf772bcb689fb113e4a8"
+    evidence: "certs/2024-06-15_linkedin-learning_ubuntu-linux-basics.pdf"
+
   - id: "learning-docker"
     name: "Learning Docker"
     issuer: "LinkedIn Learning"
@@ -183,102 +194,155 @@ certifications:
     evidence: "certs/2024-06-16_linkedin-learning_learning-docker-compose.pdf"
     hidden: true
 
+  - id: "learning-cpp"
+    name: "Learning C++"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 3
+    credential_id: "e4633ac1138733de4f99a8167f52cb15752efc31662bc3c20734cf143b813a2e"
+    evidence: "certs/2024-06-17_linkedin-learning_learning-cpp.pdf"
+
+  - id: "cpp-neural-networks"
+    name: "C++: Construye redes neuronales"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    credential_id: "d20c374d53813207105e1db03231723c92666799db01453661a61b64d66d2487"
+    evidence: "certs/2024-06-19_linkedin-learning_cpp-redes-neuronales.pdf"
 
   - id: "r-research"
     name: "R para la Investigación"
     issuer: "Escuela Superior Politécnica del Litoral"
     date: "2024/08"
     hours: 40
+    evidence: "certs/2024-08-17_espol_r-para-la-investigacion.pdf"
 
   - id: "academic-writing"
     name: "MOOC Escritura Académica"
     issuer: "Escuela Superior Politécnica del Litoral"
     date: "2024/08"
     hours: 20
+    evidence: "certs/2024-08-23_espol_mooc-escritura-academica.pdf"
+
+  - id: "scala-intro"
+    name: "Introduction to Scala"
+    issuer: "LinkedIn Learning"
+    date: "2024/08"
+    hours: 1
+    credential_id: "86cde9ab531094e7136d23ffbfb0e3c854eb269277182ea45923c598e28ec783"
+    evidence: "certs/2024-08-09_linkedin-learning_introduction-to-scala.pdf"
+
+  - id: "rust-leptos"
+    name: "Full-Stack Web Applications with Rust and Leptos"
+    issuer: "LinkedIn Learning"
+    date: "2024/08"
+    hours: 1
+    credential_id: "23ede6c7bba7bdc0b038c57a4cc714c5b9c3387687b5f65da72b221069bb6b80"
+    evidence: "certs/2024-08-10_linkedin-learning_full-stack-rust-leptos.pdf"
 
   - id: "rust-backend"
     name: "Backend con Rust: Bases de Datos, Controladores y Templates"
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    evidence: "certs/2025-06-09_platzi_backend-rust.pdf"
 
   - id: "backend-intro"
     name: "Introducción al Desarrollo Backend"
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    evidence: "certs/2025-06-08_platzi_introduccion-desarrollo-backend.pdf"
 
   - id: "n8n-cert"
     name: "N8N"
     issuer: "Platzi"
     date: "2025/06"
     hours: 9
+    evidence: "certs/2025-06-08_platzi_n8n.pdf"
 
   - id: "fastapi-cert"
     name: "FastAPI"
     issuer: "Platzi"
     date: "2025/06"
     hours: 19
+    evidence: "certs/2025-06-10_platzi_fastapi.pdf"
 
   - id: "django-cert"
     name: "Django"
     issuer: "Platzi"
     date: "2025/06"
     hours: 22
+    evidence: "certs/2025-06-10_platzi_django.pdf"
 
   - id: "copilot-cert"
     name: "Microsoft Copilot"
     issuer: "Platzi"
     date: "2025/06"
     hours: 9
+    evidence: "certs/2025-06-12_platzi_microsoft-copilot.pdf"
 
   - id: "java-sql"
     name: "Java SE: SQL y Bases de Datos"
     issuer: "Platzi"
     date: "2025/06"
     hours: 15
+    evidence: "certs/2025-06-12_platzi_java-se-sql-bases-de-datos.pdf"
 
   - id: "react-cert"
     name: "React.js"
     issuer: "Platzi"
     date: "2025/06"
     hours: 19
+    evidence: "certs/2025-06-19_platzi_reactjs.pdf"
 
   - id: "dotnet-intro"
     name: "Introducción a .NET con C#"
     issuer: "Platzi"
     date: "2025/06"
     hours: 14
+    evidence: "certs/2025-06-22_platzi_introduccion-dotnet-csharp.pdf"
 
   - id: "mcp"
     name: "MCP"
     issuer: "Platzi"
     date: "2025/07"
     hours: 11
+    evidence: "certs/2025-07-17_platzi_mcp.pdf"
 
   - id: "techstars-mentor"
     name: "Techstars Startup Weekend Guayaquil - Certificado de Mentor"
     issuer: "I3LAB ESPOL"
     date: "2025/09"
     hours: 4
+    evidence: "certs/2025-09_i3lab_techstars-startup-weekend-mentor.pdf"
 
   - id: "capacitate-pc-repair"
     name: "Técnico en instalación y reparación de equipo de cómputo"
     issuer: "Capacítate para el Empleo"
-    date: "2025/09"
-    hours: 130
+    date: "2025/10"
+    hours: 103
+    evidence: "certs/2025-10-21_capacitate-para-el-empleo_tecnico-reparacion-computo.pdf"
 
   - id: "i3week-speed-mentoring"
     name: "Speed Mentoring - i3week"
     issuer: "i3lab ESPOL / Universidad de Antioquia"
     date: "2025/11"
     hours: 3
+    evidence: "certs/2025-11_i3lab_speed-mentoring.pdf"
 
   - id: "espol-fullstack-developer"
     name: "Full Stack Developer"
     issuer: "Coding Bootcamps ESPOL"
     date: "2026/01"
     hours: 280
+    evidence: "certs/2026-01-24_espol_full-stack-developer.pdf"
+
+  - id: "linux-unhatched"
+    name: "Linux Unhatched"
+    issuer: "Cisco Networking Academy"
+    date: "2026/02"
+    credential_id: "8fb9eda1-717b-467e-aef6-34e074132e9a"
+    evidence: "certs/2026-02-10_cisco_linux-unhatched.pdf"
 
   - id: "espol-power-bi"
     name: "Inteligencia de negocios con Power BI (Básico e Intermedio)"
