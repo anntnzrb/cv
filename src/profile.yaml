@@ -66,6 +66,13 @@ education:
     to: "2025"
     location: "Guayaquil, Ecuador"
     
+  - id: "espol-fullstack-bootcamp"
+    place:
+      name: "Coding Bootcamps ESPOL"
+      link: "https://bootcamps.espol.edu.ec"
+    from: "2025"
+    to: "2025"
+    location: "Guayaquil, Ecuador"
   - id: "humboldt-school"
     place:
       name: "Colegio Alemán Humboldt de Guayaquil"
@@ -74,34 +81,13 @@ education:
     to: "2018"
     location: "Guayaquil, Ecuador"
 
-  - id: "espol-fullstack-bootcamp"
-    place:
-      name: "Coding Bootcamps ESPOL"
-      link: "https://bootcamps.espol.edu.ec"
-    from: "2025"
-    to: "2025"
-    location: "Guayaquil, Ecuador"
-
 skills:
-  - Java
-  - C/C++
-  - Python
-  - Nix
-  - Rust
-  - Haskell
-  - Go
-  - Shell Scripting
-  - ML (Python)
-  - AI Prompt Engineering
-
-technologies:
-  - Linux
-  - Docker
-  - Git
-  - .NET
-  - Drupal
-  - GitHub
-
+  - id: "programming"
+    items: ["Python", "C#", "TypeScript", "Java", "Rust", "Go", "C/C++", "Haskell", "Nix", "Shell", "ML (Python)"]
+  - id: "frameworks"
+    items: ["Odoo", "FastAPI", "ASP.NET Core", "React", "Next.js", "Drupal"]
+  - id: "platforms"
+    items: ["Linux", "Docker", "Git", "GitHub", "IBM DB2"]
 languages:
   - id: "spanish"
     level: "Native"

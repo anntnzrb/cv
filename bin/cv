@@ -40,7 +40,7 @@ build_cv() {
 
 	mkdir -p "$OUTPUT_DIR"
 	log "Building CV (${lang})..."
-	typst compile --root . --input lang="$lang" "$CV_SRC" "$output_file"
+	typst compile --root . --pdf-standard ua-1 --input lang="$lang" "$CV_SRC" "$output_file"
 	log "Built: ${output_file}"
 }
 
@@ -65,7 +65,7 @@ check_cv() {
 	local lang=${1:-$DEFAULT_LANG}
 
 	log "Checking CV compilation (${lang})..."
-	typst compile --root . --input lang="$lang" --format pdf "$CV_SRC" /dev/null
+	typst compile --root . --pdf-standard ua-1 --input lang="$lang" --format pdf "$CV_SRC" /dev/null
 	log "Check passed (${lang})"
 }
 
@@ -161,7 +161,7 @@ watch_cv() {
 
 	mkdir -p "$OUTPUT_DIR"
 	log "Watching for changes (${lang})..."
-	typst watch --root . --input lang="$lang" "$CV_SRC" "$output_file"
+	typst watch --root . --pdf-standard ua-1 --input lang="$lang" "$CV_SRC" "$output_file"
 }
 
 main() {

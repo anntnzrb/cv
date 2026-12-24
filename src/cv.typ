@@ -1,7 +1,8 @@
-#import "/templates/vantage/main.typ": page-two, setup-styles, vantage
+#import "/templates/vantage/main.typ": setup-styles, vantage
 #import "data.typ": load-config
 #import "sections.typ": (
-  build-certifications, build-experience, build-references, build-sidebar,
+  build-certifications, build-education, build-experience, build-languages,
+  build-skills,
 )
 
 #let lang = sys.inputs.at("lang", default: "en")
@@ -18,11 +19,9 @@
   tagline: config.tagline,
   [
     #build-experience(config.jobs, strings)
+    #build-skills(config.skills, strings)
+    #build-education(config.education, strings, config.locale)
+    #build-languages(config.languages, strings)
+    #build-certifications(config.certifications, strings)
   ],
-  build-sidebar(config, strings, config.locale),
-)
-
-#page-two(
-  build-certifications(config.certifications, strings),
-  build-references(config.references, strings),
 )

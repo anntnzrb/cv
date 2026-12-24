@@ -57,7 +57,7 @@ The project uses a hybrid approach separating factual data from localized conten
 
 - **`src/cv.typ`** - Thin entry point, resolves the language and instantiates the template
 - **`src/data.typ`** - Data loading, validation, localization merging, and contact-link composition
-- **`src/sections.typ`** - Section rendering functions for experience, education, certifications, sidebar
+- **`src/sections.typ`** - Section rendering functions for experience, skills, education, languages, certifications
 - **`templates/vantage/main.typ`** - Template definition with theme configuration and layout
 - **`bin/cv`** - Shell script providing development workflow commands
 

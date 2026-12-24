@@ -46,7 +46,7 @@
     contact-link("email", contacts.email, prefix: "mailto:"),
     ..social-links,
     ..if "address" in contacts {
-      (contact-link("location", contacts.address),)
+      ((name: "location", display: contacts.address),)
     },
   ).filter(link => link != none)
 }
@@ -72,7 +72,6 @@
       locale-content.education,
     ),
     skills: base-profile.skills,
-    technologies: base-profile.technologies,
     languages: localize-languages(
       base-profile.languages,
       locale-content.languages,

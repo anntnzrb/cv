@@ -27,7 +27,7 @@ in
       src = flake;
       nativeBuildInputs = [ (pkgs.typst.withPackages (_: [ ])) ];
       buildPhase = ''
-        typst compile --root . --input lang=${lang} src/cv.typ cv-${lang}.pdf
+        typst compile --root . --pdf-standard ua-1 --input lang=${lang} src/cv.typ cv-${lang}.pdf
       '';
       installPhase = ''
         mkdir -p $out

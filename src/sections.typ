@@ -1,31 +1,4 @@
-#import "/templates/vantage/main.typ": icon, styled-link, term
-
-#let optional-section(config, field, title, render) = {
-  let items = config.at(field, default: ())
-  if items.len() == 0 { return }
-
-  heading(level: 2)[#title]
-  render(items)
-  [ \ ]
-}
-
-#let bullet-list-section(config, field, title, vertical: false) = {
-  let items = config.at(field, default: ())
-  if items.len() == 0 { return }
-
-  heading(level: 2)[#title]
-  if vertical {
-    items.map(item => [• #item]).join([ \ ])
-  } else {
-    items.chunks(4).map(row => row.map(item => [• #item]).join([ ])).join([ \ ])
-  }
-}
-
-#let content-separator() = (
-  v(-0.5em)
-    + align(center)[#line(length: 3cm, stroke: 0.5pt + gray)]
-    + v(-0.5em)
-)
+#import "/templates/vantage/main.typ": icon, space, styled-link, term
 
 #let product-name(product) = {
   if product.at("link", default: "") != "" {
@@ -35,45 +8,67 @@
   }
 }
 
-#let employer-line(job) = [
-  #if "product" in job [
-    _#link(job.company.link)[#job.company.name] - #product-name(job.product)_ \
-  ] else [
-    _#link(job.company.link)[#job.company.name]_ \
-  ]
-]
+#let employer-line(job) = emph({
+  link(job.company.link, job.company.name)
+  if "product" in job {
+    " - " + product-name(job.product)
+  }
+})
 
 #let job-location(job, strings) = [
   #job.location#if job.at("hybrid", default: false) [ (#strings.hybrid)]
 ]
 
-#let build-job-entry(job, strings) = [
-  #let job-end = if job.to == "present" { strings.present } else { job.to }
-  === #job.position \
-  #employer-line(job)
-  #term[#job.from --- #job-end][#job-location(job, strings)]
+#let content-separator() = block(
+  above: space.group,
+  below: space.group,
+  width: 100%,
+  align(center, line(length: 3cm, stroke: 0.5pt + gray)),
+)
 
-  #job.description.map(point => [- #par(justify: true)[#point]]).join()
-]
+// A section that never splits across pages. The outer block sets the space above,
+// because Typst drops the heading's own space at the start of a container.
+#let unbroken-section(body) = block(
+  breakable: false,
+  above: space.section,
+  body,
+)
 
-#let build-edu-entry(edu, locale-content) = [
-  === #if edu.place.at("link", default: "") != "" {
-    link(edu.place.link)[#edu.place.name]
-  } else {
-    edu.place.name
-  } \
-  #h(0.5em) #icon("calendar") #edu.from - #edu.to \
-  #h(0.5em) #icon("location") #edu.location \
-  #if edu.at("major", default: "") != "" {
-    [#h(0.5em) #icon(
-        "graduation-cap",
-      ) #edu.degree #locale-content.education.preposition #linebreak() #h(
-        0.5em,
-      ) #h(1.6em) #edu.major]
-  } else {
-    [#h(0.5em) #icon("graduation-cap") #edu.degree]
-  } \
-]
+// Keeps an entry on one page and its lines evenly spaced.
+#let entry(..lines) = block(
+  breakable: false,
+  above: space.group,
+  below: space.entry,
+  stack(spacing: space.line, ..lines),
+)
+
+#let build-job-entry(job, strings) = {
+  let job-end = if job.to == "present" { strings.present } else { job.to }
+  entry(
+    [=== #job.position],
+    employer-line(job),
+    term([#job.from --- #job-end], job-location(job, strings)),
+    v(2pt) + list(..job.description),
+  )
+}
+
+#let build-edu-entry(edu, locale-content) = {
+  let place = edu.place
+  let major = edu.at("major", default: "")
+  let period = if edu.from == edu.to [#edu.from] else [#edu.from --- #edu.to]
+  entry(
+    [=== #if place.at("link", default: "") != "" {
+      link(place.link)[#place.name]
+    } else {
+      place.name
+    }],
+    emph[#edu.degree#if (
+        major != ""
+      ) [ #locale-content.education.preposition #major]],
+    ..if edu.at("track", default: "") != "" { (edu.track,) },
+    term(period, edu.location),
+  )
+}
 
 #let build-experience(jobs, strings) = {
   if jobs.len() == 0 { return }
@@ -103,60 +98,33 @@
   } else {
     ""
   }
-  === ★ #cert.name \
-  #h(0.5em)_#cert.issuer#if detail != "" { " " + detail }_ \
+  - *#cert.name* --- _#cert.issuer#if detail != "" { " " + detail }_
 ]
 
 #let build-certifications(certifications, strings) = {
   if certifications.len() == 0 { return }
 
   [== #strings.certifications]
-  certifications.map(cert => render-cert-entry(cert, strings)).join()
+  certifications.rev().map(cert => render-cert-entry(cert, strings)).join()
 }
 
-#let render-reference(ref) = [
-  *#ref.name* - #emph[#ref.title] \
-  #ref.description \
-  #icon("email")#link("mailto:" + ref.email)[#raw(ref.email)]#if (
-    "phone" in ref
-  ) [ | #ref.phone] \
-]
-
-#let build-references(refs, strings) = {
-  if refs.len() == 0 { return }
-
-  [== #strings.references]
-  refs.map(render-reference).join(content-separator())
-}
-
-#let build-sidebar(config, strings, locale-content) = [
-  #let education = (
-    config
-      .education
-      .map(edu => build-edu-entry(edu, locale-content))
-      .join(content-separator())
-  )
-
+#let build-education(education, strings, locale-content) = unbroken-section[
   == #strings.education
-  #education
+  #education.map(edu => build-edu-entry(edu, locale-content)).join()
+]
 
-  #bullet-list-section(config, "skills", strings.skills)
-
-  #bullet-list-section(config, "technologies", strings.technologies)
-
-  #bullet-list-section(config, "methodology", strings.methodology)
-
-  #bullet-list-section(config, "languages", strings.languages, vertical: true)
-
-  #optional-section(
-    config,
-    "achievements",
-    strings.achievements,
-    achievements => achievements
-      .map(achievement => [
-        === #achievement.name \
-        #achievement.description
-      ])
-      .join(),
+#let build-skills(groups, strings) = unbroken-section[
+  == #strings.skills
+  #list(
+    marker: none,
+    body-indent: 0pt,
+    ..groups.map(
+      group => [*#strings.skill_groups.at(group.id):* #group.items.join(", ")],
+    ),
   )
 ]
+
+#let build-languages(languages, strings) = {
+  [== #strings.languages]
+  languages.join(", ")
+}
