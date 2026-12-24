@@ -70,10 +70,10 @@ validate_cert_evidence() {
 	wait "$!" || problem "Cannot read certificate evidence from $PROFILE"
 
 	for file in "${evidence[@]}"; do
-		if [[ $file != "$CERT_DIR"/+([^/]) ]]; then
+		[[ $file == "$CERT_DIR"/+([^/]) ]] || {
 			problem "Certificate evidence outside $CERT_DIR/: $file"
 			continue
-		fi
+		}
 		linked[$file]=1
 		[[ -f $file ]] || problem "Missing certificate evidence: $file"
 	done
