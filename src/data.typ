@@ -1,5 +1,3 @@
-// Data loading and composition for the localized CV configuration.
-
 #let validate-language(lang, available-langs) = {
   if lang not in available-langs {
     panic({

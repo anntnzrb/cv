@@ -1,6 +1,3 @@
-# Base profile with immutable facts only
-# This is the single source of truth for structural data
-
 contacts:
   name: Juan Antonio González Orbe
   email: anntnzrb@proton.me
@@ -13,7 +10,6 @@ contacts:
     url: https://github.com/anntnzrb
     displayText: "github.com/anntnzrb"
 
-# Jobs and certifications with `hidden: true` stay on record but are not printed in the CV
 jobs:
   - id: "espoltech-odoo"
     company:
