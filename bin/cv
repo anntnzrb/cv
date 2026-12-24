@@ -37,10 +37,8 @@ usage() {
 compile_cv() {
 	local lang=$1 output_file=$2 messages
 
-	if messages=${ typst compile "${TYPST_ARGS[@]}" --format pdf --input lang="$lang" "$CV_SRC" "$output_file" 2>&1;} &&
-		[[ -z $messages ]]; then
-		return
-	fi
+	messages=${ typst compile "${TYPST_ARGS[@]}" --format pdf --input lang="$lang" "$CV_SRC" "$output_file" 2>&1;} &&
+		[[ -z $messages ]] && return
 	log "$messages"
 	return 1
 }
