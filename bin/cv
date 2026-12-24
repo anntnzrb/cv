@@ -14,52 +14,48 @@ AVAILABLE_LANGS=("$SRC_DIR"/locales/*.yaml)
 AVAILABLE_LANGS=("${AVAILABLE_LANGS[@]##*/}")
 readonly AVAILABLE_LANGS=("${AVAILABLE_LANGS[@]%.yaml}")
 
+log() { printf '%s\n' "$*" >&2; }
+
 die() {
-	printf '%s\n' "$*" >&2
+	log "$@"
 	exit 1
 }
 
-log() { printf '%s\n' "$*" >&2; }
-
 usage() {
-	cat >&2 <<EOF
-Usage: cv <command> [options]
+	cat >&2 <<-EOF
+		Usage: cv <command> [options]
 
-Commands:
-  build [lang]     Build the PDF for one language, or for all of them
-  validate         Validate data consistency across languages
-  watch [lang]     Rebuild on every change (default: ${DEFAULT_LANG})
-  help             Show this help message
+		Commands:
+		  build [lang]     Build the PDF for one language, or for all of them
+		  validate         Validate data consistency across languages
+		  watch [lang]     Rebuild on every change (default: $DEFAULT_LANG)
+		  help             Show this help message
 
-Available languages: ${AVAILABLE_LANGS[*]}
-EOF
+		Available languages: ${AVAILABLE_LANGS[*]}
+	EOF
 }
 
 # Typst only warns when a font is missing, so treat every warning as an error.
 compile_cv() {
 	local lang=$1 output_file=$2 messages
 
-	messages=$(typst compile "${TYPST_ARGS[@]}" --format pdf --input lang="$lang" "$CV_SRC" "$output_file" 2>&1) &&
-		[[ -z "$messages" ]] && return
+	if messages=${ typst compile "${TYPST_ARGS[@]}" --format pdf --input lang="$lang" "$CV_SRC" "$output_file" 2>&1;} &&
+		[[ -z $messages ]]; then
+		return
+	fi
 	log "$messages"
 	return 1
 }
 
-build_cv() {
-	local lang=$1
-	local output_file="${OUTPUT_DIR}/${OUTPUT_NAME}-${lang}.pdf"
-
-	compile_cv "$lang" "$output_file" || die "Build failed (${lang})"
-	log "Built: ${output_file}"
-}
-
 build() {
-	local langs=("$@")
-	((${#langs[@]} > 0)) || langs=("${AVAILABLE_LANGS[@]}")
+	local lang output_file
+	(($#)) || set -- "${AVAILABLE_LANGS[@]}"
 
 	mkdir -p "$OUTPUT_DIR"
-	for lang in "${langs[@]}"; do
-		build_cv "$lang"
+	for lang; do
+		output_file=$OUTPUT_DIR/$OUTPUT_NAME-$lang.pdf
+		compile_cv "$lang" "$output_file" || die "Build failed ($lang)"
+		log "Built: $output_file"
 	done
 }
 
@@ -113,23 +109,16 @@ validate() {
 	log "Validation passed"
 }
 
-watch_cv() {
+watch() {
 	local lang=${1:-$DEFAULT_LANG}
-	local output_file="${OUTPUT_DIR}/${OUTPUT_NAME}-${lang}.pdf"
 
 	mkdir -p "$OUTPUT_DIR"
-	log "Watching for changes (${lang})..."
-	typst watch "${TYPST_ARGS[@]}" --input lang="$lang" "$CV_SRC" "$output_file"
+	log "Watching for changes ($lang)..."
+	exec typst watch "${TYPST_ARGS[@]}" --input lang="$lang" "$CV_SRC" "$OUTPUT_DIR/$OUTPUT_NAME-$lang.pdf"
 }
 
-main() {
-	case ${1:-help} in
-	help | --help | -h) usage ;;
-	build) build "${@:2}" ;;
-	validate) validate_cv ;;
-	watch) watch_cv "${2:-}" ;;
-	*) die "Unknown command: $1. Run 'cv help' for usage." ;;
-	esac
-}
-
-main "$@"
+case ${1:-help} in
+help | --help | -h) usage ;;
+build | validate | watch) "$@" ;;
+*) die "Unknown command: $1. Run 'cv help' for usage." ;;
+esac
