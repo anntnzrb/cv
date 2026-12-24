@@ -30,8 +30,10 @@ jobs:
     position: "Full Stack Developer"
     description:
       - "Developed, as main author, the backend of the platform that manages ESPOL's partnerships with companies, in C#, ASP.NET Core and IBM DB2."
-      - "Created the Next.js, React and TypeScript frontend, and co-developed dashboards that compare companies."
-      - "Integrated ESPOL's academic data and Microsoft Entra ID sign-in."
+      - "Built the APIs that combine ESPOL's data on internships, job openings, events and community projects."
+      - "Created the frontend in React and TypeScript, and continued it with a team in Next.js."
+      - "Built the first D3.js radar charts to analyze each company and compare several."
+      - "Implemented JWT authentication and role-based access on top of Microsoft Entra ID sign-in."
       - "Replaced free-text fields with searchable catalogs, and automated the detection of existing agreements."
       - "Co-developed the bulk import of activities from Excel and CSV, with validation and error reports."
   i3lab-espol-active-community:

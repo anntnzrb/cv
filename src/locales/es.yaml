@@ -30,8 +30,10 @@ jobs:
     position: "Desarrollador Full Stack"
     description:
       - "Desarrollé, como autor principal, el backend de la plataforma que gestiona las alianzas de ESPOL con empresas, en C#, ASP.NET Core e IBM DB2."
-      - "Creé el frontend en Next.js, React y TypeScript, y desarrollé en equipo dashboards que comparan empresas."
-      - "Integré los datos académicos de ESPOL y el inicio de sesión con Microsoft Entra ID."
+      - "Construí las API que reúnen los datos de ESPOL sobre prácticas, plazas laborales, eventos y proyectos comunitarios."
+      - "Creé el frontend en React y TypeScript, y lo continué en equipo con Next.js."
+      - "Construí los primeros gráficos de radar en D3.js para analizar cada empresa y comparar varias."
+      - "Implementé la autenticación JWT y el acceso por roles sobre el inicio de sesión con Microsoft Entra ID."
       - "Reemplacé texto libre por catálogos con búsqueda y automaticé la detección de convenios vigentes."
       - "Desarrollé en equipo la carga masiva de actividades desde Excel y CSV, con validación y reportes de errores."
   i3lab-espol-active-community:
