@@ -13,6 +13,7 @@ contacts:
     url: https://github.com/anntnzrb
     displayText: "github.com/anntnzrb"
 
+# Jobs and certifications with `hidden: true` stay on record but are not printed in the CV
 jobs:
   - id: "espoltech-odoo"
     company:
@@ -32,6 +33,7 @@ jobs:
       name: "Movilización Inteligente, InnovAcción"
     from: "2026-09"
     to: "2026-12"
+    hidden: true
     tags: ["Prototyping", "Technical Support", "Documentation"]
     location: "Guayaquil, Ecuador"
   - id: "espoltech-fullstack"
@@ -124,7 +126,6 @@ awards:
     credential_id: "d7c28b31-8b8a-4446-b2ae-782fc4a0156d"
     evidence: "certs/2025-12-17_espol_innovaccion-ganador.png"
 
-# Entries with `hidden: true` stay on record but are not printed in the CV
 certifications:
   - id: "github-career-essentials"
     name: "Career Essentials in GitHub Professional Certificate"

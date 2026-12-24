@@ -12,6 +12,10 @@
   }
 }
 
+#let visible(items) = items.filter(item => {
+  not item.at("hidden", default: false)
+})
+
 #let merge-localized(base-items, localized-items) = {
   base-items.map(item => item + localized-items.at(item.id, default: (:)))
 }
@@ -66,7 +70,7 @@
     links: contact-links(contacts),
     position: locale-content.position,
     tagline: locale-content.tagline,
-    jobs: merge-localized(base-profile.jobs, locale-content.jobs),
+    jobs: merge-localized(visible(base-profile.jobs), locale-content.jobs),
     education: merge-localized(
       base-profile.education,
       locale-content.education,
@@ -78,9 +82,7 @@
     ),
     awards: merge-localized(base-profile.awards, locale-content.awards),
     certifications: merge-localized(
-      base-profile.certifications.filter(cert => {
-        not cert.at("hidden", default: false)
-      }),
+      visible(base-profile.certifications),
       locale-content.certifications,
     ),
   )
