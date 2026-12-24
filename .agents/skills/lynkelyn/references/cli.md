@@ -28,9 +28,9 @@ Every command prints one object, including usage errors. `--help` prints plain t
 | `form` | `url`, `entry`, `title`, `fields[]`, and `session` with `--keep-open` |
 | `close` | `closed` |
 
-- `entries` holds the names from edit controls. It is empty for `profile` and `activity`, which have no entry list. Use `text` for dates and issuers.
+- `entries` holds the names from edit controls. It is empty for `profile` and `activity`, which have no entry list. Entries that share a name appear once each. Language controls have no language name, so every language appears as `language`. Use `text` for names, dates, and issuers.
 - Each form field has `role`, `label`, `value`, `checked`, and `ref`. `checked` is null for fields that are not boxes. A `ref` is valid only until the page changes.
-- `form` prefers an exact entry name, ignoring case, then a unique part of a name. More than one match is an error.
+- `form` prefers an exact entry name, ignoring case, then a unique part of a name. More than one match is an error unless `--nth <n>` picks one, counting from 1 in page order.
 
 Read sections: `profile`, `experience`, `education`, `skills`, `certifications`, `languages`, `projects`, `courses`, `volunteering`, `honors`, `activity`.
 

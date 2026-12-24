@@ -117,6 +117,7 @@ class Args(argparse.Namespace):
     settle_ms: int = 4000
     max_chars: int = 20000
     keep_open: bool = False
+    nth: int | None = None
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -324,7 +325,7 @@ def load_entries(browser: Browser) -> tuple[list[str], bool]:
         if settled:
             break
     names = [entry_name(node.name) for node in edit_links(browser.nodes())]
-    return list(dict.fromkeys(names)), settled
+    return names, settled
 
 
 def clip(text: str, limit: int) -> dict[str, object]:
@@ -400,6 +401,11 @@ def inspect_form(browser: Browser, args: Args) -> dict[str, object]:
     matches = exact or [
         node for node in links if wanted in entry_name(node.name).casefold()
     ]
+    if args.nth is not None:
+        if not 1 <= args.nth <= len(matches):
+            msg = f"--nth {args.nth} is outside the {len(matches)} matches"
+            raise CliError("entry_not_found", msg)
+        matches = [matches[args.nth - 1]]
     if len(matches) != 1:
         names = [entry_name(node.name) for node in matches or links]
         code = "ambiguous_entry" if matches else "entry_not_found"
@@ -534,6 +540,9 @@ def build_parser() -> Parser:
                 _ = sub.add_argument("section", choices=lists)
                 _ = sub.add_argument("entry", help="entry name or unique part of it")
                 _ = sub.add_argument("--keep-open", action="store_true")
+                _ = sub.add_argument(
+                    "--nth", type=int, help="pick one of several matches"
+                )
             case _:
                 pass
     summary = "Close a session left open by login or form --keep-open."

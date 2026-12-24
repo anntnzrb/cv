@@ -279,6 +279,28 @@ def test_form_never_guesses(harness: Harness, entry: str, expected: str) -> None
     assert dig(out, "error", "code") == expected
 
 
+def test_same_name_entries_stay_separate(harness: Harness) -> None:
+    """Entries that share a label are counted and selected one by one."""
+    url = f"{BASE}details/education/"
+    form = f"{BASE}details/education/edit/forms/2/"
+    links = "\n".join(f'- link "Edit Example School" [ref=e{n}]' for n in (1, 2))
+    pages: dict[str, object] = {
+        url: {"snapshots": [links], "hrefs": {"@e2": form}},
+        form: {"snapshots": [DIALOG]},
+    }
+    who = ("--vanity", "example-user")
+    _, out = harness.run(pages, "read", "education", *who)
+    assert dig(out, "data", "pages", 0, "entries") == ["Example School"] * 2
+    chosen = ("form", "education", "Example School", *who)
+    _, out = harness.run(pages, *chosen)
+    assert dig(out, "error", "code") == "ambiguous_entry"
+    _, out = harness.run(pages, *chosen, "--nth", "2")
+    assert dig(out, "data", "url") == form
+    code, out = harness.run(pages, *chosen, "--nth", "3")
+    assert code == 1
+    assert dig(out, "error", "code") == "entry_not_found"
+
+
 def test_form_rejects_another_profile(harness: Harness) -> None:
     """An edit link must stay under the selected profile."""
     code, out = harness.run(

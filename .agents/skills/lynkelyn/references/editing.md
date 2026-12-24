@@ -18,6 +18,7 @@ Run `privacy` before the first save of a session. On `sharing_not_off`, stop and
 ## Fill and save
 
 1. Run `form <section> <entry> --vanity <name> --keep-open`. It returns the `session` name and a `ref` for each field.
+   When several entries share a name, add `--nth <n>` and confirm the entry from its field values.
 2. Drive that session through `agent-browser`, without `--profile` or `--headed`. Passing launch flags again can restart the browser and lose the form.
 3. Take `snapshot -i`. The experience form has a switch labeled `Turn on to notify your network of key profile changes and work anniversaries.` Confirm that it is unchecked. Check other forms for a similar option and turn it off. If its state is unclear, close without saving.
 4. Change only the approved fields: `fill @<ref> -- "<text>"` for text, `select` for lists, `check` or `uncheck` for boxes.
