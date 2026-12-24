@@ -19,7 +19,7 @@
   #job.location#if job.at("hybrid", default: false) [ (#strings.hybrid)]
 ]
 
-// Draws the line only when the next job starts on the same page. The block keeps
+// Draws the line only when the jobs around it are on the same page. The block keeps
 // its size either way, so the layout stays stable.
 #let content-separator() = block(
   above: space.group,
@@ -27,8 +27,9 @@
   width: 100%,
   height: 0.5pt,
   context {
+    let previous = query(selector(<job>).before(here())).last()
     let next = query(selector(<job>).after(here())).first()
-    if next.location().page() == here().page() {
+    if previous.location().page() == next.location().page() {
       align(center, line(length: 3cm, stroke: 0.5pt + gray))
     }
   },
