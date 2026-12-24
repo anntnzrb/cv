@@ -146,6 +146,15 @@ certifications:
     evidence: "certs/2024-06-15_linkedin-learning_github-project-management.pdf"
     hidden: true
 
+  - id: "github-project-management-pmi"
+    name: "Practical GitHub Project Management and Collaboration (PMI)"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "d889e4139736c4d2942700866a99da3bffb98317a01403b247cc8e724d27a215"
+    evidence: "certs/2024-06-15_linkedin-learning_github-project-management-pmi.pdf"
+    hidden: true
+
   - id: "github-copilot"
     name: "Practical GitHub Copilot"
     issuer: "LinkedIn Learning"
