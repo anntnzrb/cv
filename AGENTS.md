@@ -18,15 +18,12 @@ Store each certificate in `certs/`, and link it from the `evidence` field of its
 - If two names collide, append the lowercase credential ID as a fourth field.
 - Never edit or replace an evidence file. Store a reissued certificate as a new file.
 
-```bash
-# Build CVs
-nix run . -- build [lang]      # Build CV (default: en, available: en es)
-nix run . -- build-all         # Build all CVs to out/
-nix run . -- watch [lang]      # Watch for changes and auto-rebuild
+## Checks
 
-nix build .#cv-en              # Build English PDF -> result/jago-cv-en.pdf
-nix build .#cv-es              # Build Spanish PDF -> result/jago-cv-es.pdf
-nix build .#cv-all             # Build all PDFs -> result/
+- Run `nix run . -- validate` after a content change. It checks the evidence files and compiles both languages.
+- Run `nix fmt` and `nix flake check` before delivering. CI runs `nix flake check`.
+- After a visible change, run `nix run . -- build-all` and look at every page of both PDFs in `out/`. The checks do not detect bad page breaks or spacing.
+- Nix ignores untracked files, so run `git add` on a new file before a Nix command needs it.
 
 # Formatting
 nix fmt                        # Format Typst and shell files
