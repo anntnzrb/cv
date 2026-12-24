@@ -2,8 +2,6 @@ en:
   experience: "Experience"
   education: "Education"
   certifications: "Certifications & Diplomas"
-  certifications_continued: "Certifications & Diplomas (continued)"
-  objective: "Objective"
   skills: "Skills"
   skill_groups:
     programming: "Programming"
@@ -30,8 +28,6 @@ es:
   experience: "Experiencia"
   education: "Educación"
   certifications: "Certificaciones y Diplomas"
-  certifications_continued: "Certificaciones y Diplomas (continuación)"
-  objective: "Objetivo"
   skills: "Habilidades"
   skill_groups:
     programming: "Programación"
