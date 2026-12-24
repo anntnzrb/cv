@@ -77,7 +77,9 @@
       base-profile.languages,
       locale-content.languages,
     ),
-    certifications: base-profile.certifications,
+    certifications: base-profile.certifications.filter(cert => (
+      not cert.at("hidden", default: false)
+    )),
     references: merge-localized(
       base-profile.references,
       locale-content.at("references", default: (:)),

@@ -110,6 +110,7 @@ languages:
   - id: "german"
     level: "Intermediate-B2"
 
+# Entries with `hidden: true` stay on record but are not printed in the CV
 certifications:
   - id: "github-career-essentials"
     name: "Career Essentials in GitHub Professional Certificate"
@@ -122,6 +123,66 @@ certifications:
     issuer: "Docker"
     date: "2024/06"
     hours: 3
+  - id: "github-actions"
+    name: "Practical GitHub Actions"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "4a8fd673e28a3bd2d8ff7cfc9b28fadcfe124aef7ea344c6046948f4188da401"
+    evidence: "certs/2024-06-15_linkedin-learning_github-actions.pdf"
+    hidden: true
+
+  - id: "github-project-management"
+    name: "Practical GitHub Project Management and Collaboration"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "04d7a85fc0e65c74215896b64895206fe10e32190f256cd0fe1f394b97d8b5af"
+    evidence: "certs/2024-06-15_linkedin-learning_github-project-management.pdf"
+    hidden: true
+
+  - id: "github-copilot"
+    name: "Practical GitHub Copilot"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "77c86c3b9f93e667e467c3b90e0672f2e4e087bc9065fe5ccf1121d13b2b083b"
+    evidence: "certs/2024-06-15_linkedin-learning_github-copilot.pdf"
+    hidden: true
+
+  - id: "github-code-search"
+    name: "Practical GitHub Code Search"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    credential_id: "35319084ddb0853565a25265e2d567863120d9aa2a5e0ce8a65c50b9cbe86719"
+    evidence: "certs/2024-06-15_linkedin-learning_github-code-search.pdf"
+    hidden: true
+
+  - id: "learning-docker"
+    name: "Learning Docker"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    hours: 1
+    credential_id: "dd9c4de937ece86ad9cf94dcc6c98d2ebe19ec0cb4b132c307f23942a9237fe5"
+    evidence: "certs/2024-06-15_linkedin-learning_learning-docker.pdf"
+    hidden: true
+
+  - id: "docker-first-project"
+    name: "Docker: Your First Project"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    credential_id: "927df92e46d6216140d336493968e3361c44c609d42940a5a15e3d422aa387e8"
+    evidence: "certs/2024-06-16_linkedin-learning_docker-your-first-project.pdf"
+    hidden: true
+
+  - id: "docker-compose"
+    name: "Learning Docker Compose"
+    issuer: "LinkedIn Learning"
+    date: "2024/06"
+    credential_id: "056d5a7660ca65f47a3178968d668a0956fc95c6dd6f037e5703fb70cb09d157"
+    evidence: "certs/2024-06-16_linkedin-learning_learning-docker-compose.pdf"
+    hidden: true
+
 
   - id: "r-research"
     name: "R para la Investigación"
